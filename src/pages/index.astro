@@ -53,6 +53,17 @@ const heroImageAlt = SITE.christmasSeason
             </li>
           </ul>
 
+          {
+            SITE.christmasSeason && (
+              <div class="mt-6 rounded-xl bg-surface border border-line border-l-4 border-l-brand px-4 py-3 shadow-xs">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-brand">Vánoční výdej</p>
+                <p class="font-display text-base sm:text-lg font-bold text-ink mt-0.5">
+                  {SITE.christmasPickupNotice}
+                </p>
+              </div>
+            )
+          }
+
           <div class="mt-7">
             <Button href="#nabidka" variant="primary" size="lg" class="w-full sm:w-auto">
               <span>Prohlédnout nabídku</span>

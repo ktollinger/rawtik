@@ -15,6 +15,7 @@ export const SITE = {
   orderNoticeDays: 2,
   /** Přepínač vánoční sezóny (po Vánocích stačí změnit na false) */
   christmasSeason: true,
+  christmasPickupNotice: 'K vyzvednutí od 16.\u00a012. do 23.\u00a012.\u00a0🎄',
 } as const;
 
 export function withBase(path: string): string {
