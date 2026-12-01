@@ -1,3 +1,7 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
 export const SITE = {
   brand: 'RAWTÍK',
   tagline: 'Raw dorty & vánoční cukroví bez výčitek',
@@ -18,6 +22,24 @@ export const SITE = {
   christmasPickupNotice: 'K vyzvednutí od 16.\u00a012. do 23.\u00a012.\u00a0🎄',
 } as const;
 
+const assetHashCache = new Map<string, string>();
+
+function getPublicAssetHash(normalizedPath: string): string | null {
+  if (import.meta.env.PROD && assetHashCache.has(normalizedPath)) {
+    return assetHashCache.get(normalizedPath) ?? null;
+  }
+  try {
+    const filePath = join(process.cwd(), 'public', normalizedPath);
+    const hash = createHash('sha256').update(readFileSync(filePath)).digest('hex').slice(0, 8);
+    if (import.meta.env.PROD) {
+      assetHashCache.set(normalizedPath, hash);
+    }
+    return hash;
+  } catch {
+    return null;
+  }
+}
+
 export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   if (!path || path === '/') {
@@ -26,7 +48,15 @@ export function withBase(path: string): string {
   if (path.startsWith('#')) {
     return `${base}/${path}`;
   }
-  return `${base}/${path.replace(/^\//, '')}`;
+  const normalized = path.replace(/^\//, '');
+  const fullPath = `${base}/${normalized}`;
+  if (normalized.startsWith('images/')) {
+    const hash = getPublicAssetHash(normalized);
+    if (hash) {
+      return `${fullPath}?v=${hash}`;
+    }
+  }
+  return fullPath;
 }
 
 export function getWhatsAppUrl(prefillMessage: string): string {
