@@ -28,6 +28,8 @@ export interface ChristmasBoxItem {
   title: string;
   price: string;
   description: string;
+  highlight?: boolean;
+  whatsappMessage: string;
   photo: ProductPhoto;
 }
 
@@ -158,6 +160,8 @@ export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
     title: 'Krabička 300 g',
     price: '500 Kč',
     description: 'Kompaktní mix vánočního cukroví',
+    whatsappMessage:
+      'Dobrý den, ráda bych si objednala krabičku 300 g vánočního cukroví (500 Kč).',
     photo: {
       src: '/images/cukrovi/krabicka-300g.webp',
       alt: 'Krabička 300 g vánočního raw cukroví Rawtík',
@@ -168,6 +172,9 @@ export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
     title: 'Krabička 500 g',
     price: '800 Kč',
     description: 'Nejoblíbenější varianta',
+    highlight: true,
+    whatsappMessage:
+      'Dobrý den, ráda bych si objednala krabičku 500 g vánočního cukroví (800 Kč).',
     photo: {
       src: '/images/cukrovi/krabicka-500g.webp',
       alt: 'Krabička 500 g vánočního raw cukroví Rawtík',
@@ -179,6 +186,8 @@ export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
     title: 'Balení 1000 g',
     price: '1 600 Kč',
     description: 'Balíme do dvou 500g krabiček.',
+    whatsappMessage:
+      'Dobrý den, ráda bych si objednala balení 1 000 g vánočního cukroví (2× 500 g za 1 600 Kč).',
     photo: {
       src: '/images/cukrovi/krabicka-1000g.webp',
       alt: 'Dvě otevřené 500g krabičky vánočního raw cukroví Rawtík (celkem 1 000 g)',
