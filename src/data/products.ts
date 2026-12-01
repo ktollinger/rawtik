@@ -113,7 +113,7 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
     id: 'oriskove-rohlicky',
     name: 'Oříškové rohlíčky',
     ingredients:
-      'Lískové ořechy, vlašské ořechy, datle, vanilka, Maldonská mořská sůl, kokosový květový cukr, strouhaný kokos.',
+      'Lískové ořechy, datle, vanilka, Maldonská mořská sůl, kokosový květový cukr, strouhaný kokos, raw med, kakao, kokosový olej.',
     photo: {
       src: '/images/cukrovi/oriskove-rohlicky.webp',
       alt: 'Oříškové rohlíčky s čokoládovou polevou',
