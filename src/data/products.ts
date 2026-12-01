@@ -62,9 +62,8 @@ export const OFFER_CATEGORIES: readonly OfferCategory[] = [
     path: '/vanocni-cukrovi',
     badge: 'Vánoce 2026',
     image: {
-      src: '/images/cukrovi/krabicky-otevrene.webp',
-      alt: 'Otevřené vánoční krabičky 500 g a 300 g s raw cukrovím Rawtík',
-      objectPosition: '50% 78%',
+      src: '/images/cukrovi/uvodni-cukrovi.webp',
+      alt: 'Vánoční krabička raw cukroví Rawtík – mix 5 druhů',
     },
   },
   {
