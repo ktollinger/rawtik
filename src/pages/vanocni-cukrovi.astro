@@ -73,10 +73,60 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
           }
         </div>
       </div>
+
+      <!-- 3 varianty krabiček přímo pod ceníkem -->
+      <div class="mt-6 sm:mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {
+          CHRISTMAS_BOX_GALLERY.map((box) => (
+            <article
+              class:list={[
+                'reveal rounded-[var(--radius-card)] overflow-hidden bg-surface border border-line flex flex-col',
+                box.highlight && 'ring-1 ring-ginger/50',
+              ]}
+            >
+              <div class="relative aspect-[6/5] bg-sand overflow-hidden">
+                <img
+                  src={withBase(box.photo.src)}
+                  alt={box.photo.alt}
+                  loading="lazy"
+                  width="800"
+                  height="667"
+                  class="w-full h-full object-cover"
+                  style={box.photo.objectPosition ? `object-position: ${box.photo.objectPosition}` : undefined}
+                />
+                {box.highlight && (
+                  <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-brand text-white text-[11px] font-semibold shadow-sm">
+                    ★ Nejoblíbenější
+                  </span>
+                )}
+              </div>
+              <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-ink">{box.title}</h3>
+                  <p class="mt-1.5 text-sm text-ink-soft leading-relaxed">{box.description}</p>
+                </div>
+                <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
+                  <span class="font-display text-lg font-bold text-brand">{box.price}</span>
+                  <a
+                    href={getWhatsAppUrl(box.whatsappMessage)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand/10 text-brand hover:bg-brand hover:text-white text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                    aria-label={`Objednat ${box.title} přes WhatsApp`}
+                  >
+                    <span>Objednat</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </section>
 
-  <!-- 5 letošních druhů (jemně tónovaný pruh dle zvoleného motivu) -->
+  <!-- 5 letošních druhů -->
   <section class="SectionBand py-12 sm:py-14">
     <div class="max-w-5xl mx-auto px-4">
       <div class="mb-6">
@@ -133,74 +183,20 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
     </div>
   </section>
 
-  <!-- Hotové krabičky -->
+  <!-- Závěrečná fotka zavřených krabiček + CTA objednávky -->
   <section class="pt-12 pb-12 sm:pt-14 sm:pb-16">
     <div class="max-w-5xl mx-auto px-4">
-      <div class="SectionOrnament mb-6 text-xs" aria-hidden="true">✦</div>
-      <div>
-        <div class="mb-6">
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Hotové krabičky</h2>
-          <p class="text-sm text-ink-muted mt-1">Každá krabička obsahuje mix všech 5 druhů</p>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {
-            CHRISTMAS_BOX_GALLERY.map((box) => (
-              <article
-                class:list={[
-                  'reveal rounded-[var(--radius-card)] overflow-hidden bg-surface border border-line flex flex-col',
-                  box.highlight && 'ring-1 ring-ginger/50',
-                ]}
-              >
-                <div class="relative aspect-[6/5] bg-sand overflow-hidden">
-                  <img
-                    src={withBase(box.photo.src)}
-                    alt={box.photo.alt}
-                    loading="lazy"
-                    width="800"
-                    height="667"
-                    class="w-full h-full object-cover"
-                    style={box.photo.objectPosition ? `object-position: ${box.photo.objectPosition}` : undefined}
-                  />
-                  {box.highlight && (
-                    <span class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-brand text-white text-[11px] font-semibold shadow-sm">
-                      ★ Nejoblíbenější
-                    </span>
-                  )}
-                </div>
-                <div class="p-5 flex-1 flex flex-col justify-between gap-3">
-                  <div>
-                    <h3 class="font-display text-xl font-bold text-ink">{box.title}</h3>
-                    <p class="mt-1.5 text-sm text-ink-soft leading-relaxed">{box.description}</p>
-                  </div>
-                  <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
-                    <span class="font-display text-lg font-bold text-brand">{box.price}</span>
-                    <a
-                      href={getWhatsAppUrl(box.whatsappMessage)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand/10 text-brand hover:bg-brand hover:text-white text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                      aria-label={`Objednat ${box.title} přes WhatsApp`}
-                    >
-                      <span>Objednat</span>
-                      <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                </div>
-              </article>
-            ))
-          }
-        </div>
+      <div class="SectionOrnament mb-8 text-xs" aria-hidden="true">✦</div>
 
-        <div class="reveal mt-6 max-w-xl mx-auto rounded-[var(--radius-card)] overflow-hidden border border-line bg-sand aspect-[6/5]">
-          <img
-            src={withBase('/images/cukrovi/krabicky-zavrene.webp')}
-            alt="Uzavřené dárkové krabičky vánočního cukroví s okénkem a logem Rawtík"
-            loading="lazy"
-            width="1200"
-            height="1021"
-            class="w-full h-full object-cover"
-          />
-        </div>
+      <div class="reveal max-w-xl mx-auto rounded-[var(--radius-card)] overflow-hidden border border-line bg-sand aspect-[6/5]">
+        <img
+          src={withBase('/images/cukrovi/krabicky-zavrene.webp')}
+          alt="Uzavřené dárkové krabičky vánočního cukroví s okénkem a logem Rawtík"
+          loading="lazy"
+          width="1200"
+          height="1021"
+          class="w-full h-full object-cover"
+        />
       </div>
 
       <OrderCta
