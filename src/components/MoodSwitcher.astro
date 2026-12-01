@@ -1,0 +1,72 @@
+<!-- Dočasný přepínač atmosféry (Původní / Útulný len / Vánoční) pro výběr Andreou -->
+<aside
+  aria-label="Přepínač vzhledu pro náhled"
+  class="fixed bottom-4 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:right-4 z-50"
+>
+  <div class="inline-flex items-center gap-1 p-1 rounded-full bg-surface/95 backdrop-blur-md border border-line shadow-lg text-xs font-semibold whitespace-nowrap">
+    <button
+      type="button"
+      data-set-mood="default"
+      class="px-3 py-1.5 rounded-full transition-colors cursor-pointer text-ink-soft hover:text-ink"
+    >
+      Původní
+    </button>
+    <button
+      type="button"
+      data-set-mood="linen"
+      class="px-3 py-1.5 rounded-full transition-colors cursor-pointer text-ink-soft hover:text-ink"
+    >
+      Útulný len
+    </button>
+    <button
+      type="button"
+      data-set-mood="festive"
+      class="px-3 py-1.5 rounded-full transition-colors cursor-pointer text-ink-soft hover:text-ink"
+    >
+      Vánoční
+    </button>
+  </div>
+</aside>
+
+<script>
+  const STORAGE_KEY = 'rawtik-preview-mood';
+  const VALID_MOODS = new Set(['default', 'linen', 'festive']);
+
+  function applyMood(mood: string) {
+    const next = VALID_MOODS.has(mood) ? mood : 'linen';
+    if (next === 'default') {
+      delete document.documentElement.dataset.mood;
+    } else {
+      document.documentElement.dataset.mood = next;
+    }
+
+    try {
+      localStorage.setItem(STORAGE_KEY, next);
+    } catch {}
+
+    document.querySelectorAll<HTMLButtonElement>('[data-set-mood]').forEach((btn) => {
+      const isActive = btn.dataset.setMood === next;
+      btn.setAttribute('aria-pressed', String(isActive));
+      btn.classList.toggle('bg-brand', isActive);
+      btn.classList.toggle('text-white', isActive);
+      btn.classList.toggle('text-ink-soft', !isActive);
+      btn.classList.toggle('hover:text-ink', !isActive);
+    });
+  }
+
+  let initial = 'linen';
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved && VALID_MOODS.has(saved)) {
+      initial = saved;
+    }
+  } catch {}
+  applyMood(initial);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-set-mood]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mood = btn.dataset.setMood;
+      if (mood) applyMood(mood);
+    });
+  });
+</script>
