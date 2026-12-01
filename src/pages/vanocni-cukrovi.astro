@@ -34,10 +34,19 @@ import { withBase } from '../data/site';
         imageAlt="Vánoční krabička raw cukroví Rawtík – mix 5 druhů"
         viewTransitionName="cat-vanocni-cukrovi"
       >
-        <p class="inline-flex items-baseline gap-2 px-3.5 py-2 rounded-xl bg-surface border border-line text-sm text-ink">
-          <span class="font-semibold text-cinnamon">Trvanlivost:</span>
-          <span>7 dní v lednici, případně možné zamrazit.</span>
-        </p>
+        <div class="inline-block px-4 py-3 rounded-xl bg-surface border border-line text-sm text-ink">
+          <p class="font-semibold text-cinnamon">Trvanlivost:</p>
+          <ul class="mt-1.5 space-y-1 text-ink-soft">
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-ginger shrink-0" aria-hidden="true"></span>
+              <span>V lednici: <strong class="font-semibold text-ink">6 dní</strong></span>
+            </li>
+            <li class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 rounded-full bg-ginger shrink-0" aria-hidden="true"></span>
+              <span>V mrazáku: <strong class="font-semibold text-ink">6 týdnů</strong></span>
+            </li>
+          </ul>
+        </div>
       </PageHero>
 
       <!-- Kompaktní řádek ceníku krabiček -->
