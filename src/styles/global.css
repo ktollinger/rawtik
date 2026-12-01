@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #faf7f2;
-  --color-surface: #ffffff;
-  --color-sand: #f3ece2;
+  --color-cream: #f2e7d7;
+  --color-surface: #fffcf6;
+  --color-sand: #e7d8c3;
   --color-ink: #2c2725;
   --color-ink-soft: #5a534e;
   --color-ink-muted: #6b635d;
@@ -11,7 +11,7 @@
   --color-brand-hover: #721e2b;
   --color-ginger: #c58b55;
   --color-cinnamon: #9a5b32;
-  --color-line: #e8e2d8;
+  --color-line: #decab0;
 
   --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
   --font-display: 'Fraunces Variable', Georgia, serif;
@@ -22,42 +22,11 @@
 
 @layer base {
   :root {
-    --card-shadow: none;
-    --card-border-color: var(--color-line);
-    --paper-grain-opacity: 0;
-    --section-band-bg: transparent;
-    --section-band-border: transparent;
-    --ornament-opacity: 0;
-    --hero-glow: none;
-  }
-
-  /* Motiv 2: Útulný len (teplejší lněný papír, jemná textura, měkké stíny) */
-  :root[data-mood='linen'] {
-    --color-cream: #f6efe4;
-    --color-surface: #fffdf9;
-    --color-sand: #ede3d3;
-    --color-line: #e4d8c5;
-    --card-shadow: 0 6px 22px -10px rgb(68 46 30 / 0.14), 0 1px 3px rgb(68 46 30 / 0.05);
-    --card-border-color: color-mix(in srgb, var(--color-line) 75%, transparent);
-    --paper-grain-opacity: 0.032;
-    --section-band-bg: color-mix(in srgb, var(--color-sand) 65%, transparent);
-    --section-band-border: var(--color-line);
-    --ornament-opacity: 1;
-    --hero-glow: radial-gradient(70% 55% at 50% 0%, rgb(197 139 85 / 0.14), transparent 72%);
-  }
-
-  /* Motiv 3: Vánoční teplo (perníkový tón, vínově-zlatavý akcent, hřejivé světlo) */
-  :root[data-mood='festive'] {
-    --color-cream: #f2e7d7;
-    --color-surface: #fffcf6;
-    --color-sand: #e7d8c3;
-    --color-line: #decab0;
     --card-shadow: 0 10px 28px -12px rgb(92 38 30 / 0.18), 0 2px 6px rgb(68 46 30 / 0.06);
     --card-border-color: color-mix(in srgb, var(--color-ginger) 34%, var(--color-line));
     --paper-grain-opacity: 0.045;
     --section-band-bg: color-mix(in srgb, var(--color-sand) 78%, transparent);
     --section-band-border: color-mix(in srgb, var(--color-ginger) 30%, var(--color-line));
-    --ornament-opacity: 1;
     --hero-glow: radial-gradient(75% 60% at 50% 0%, rgb(139 38 53 / 0.1), rgb(197 139 85 / 0.12) 45%, transparent 75%);
   }
 
@@ -73,7 +42,6 @@
     background-repeat: no-repeat;
     color: var(--color-ink);
     position: relative;
-    transition: background-color 220ms var(--ease-out-soft);
   }
 
   body::before {
@@ -92,9 +60,8 @@
   }
 }
 
-/* Měkké teplé karty a střídání tónů sekcí (řízené motivem) */
-:root[data-mood='linen'] .bg-surface,
-:root[data-mood='festive'] .bg-surface {
+/* Měkké teplé karty a střídání tónů sekcí (vánoční téma) */
+.bg-surface {
   box-shadow: var(--card-shadow);
   border-color: var(--card-border-color);
 }
@@ -103,7 +70,6 @@
   background-color: var(--section-band-bg);
   border-top: 1px solid var(--section-band-border);
   border-bottom: 1px solid var(--section-band-border);
-  transition: background-color 220ms var(--ease-out-soft), border-color 220ms var(--ease-out-soft);
 }
 
 .SectionOrnament {
@@ -112,8 +78,6 @@
   justify-content: center;
   gap: 0.75rem;
   color: var(--color-ginger);
-  opacity: var(--ornament-opacity);
-  transition: opacity 220ms var(--ease-out-soft);
 }
 
 .SectionOrnament::before,
@@ -122,10 +86,6 @@
   height: 1px;
   width: 3.5rem;
   background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-ginger) 55%, transparent), transparent);
-}
-
-:root[data-mood='festive'] .StickyHeader {
-  border-bottom-color: color-mix(in srgb, var(--color-ginger) 35%, var(--color-line));
 }
 
 /* ==========================================================================
@@ -142,7 +102,7 @@
 .StickyHeader {
   background-color: color-mix(in srgb, var(--color-cream) 94%, transparent);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ginger) 35%, var(--color-line));
   transition: box-shadow 200ms var(--ease-out-soft), background-color 200ms var(--ease-out-soft);
 }
 
