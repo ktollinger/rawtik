@@ -11,20 +11,24 @@ interface Props {
   title?: string;
   description?: string;
   currentPath?: string;
+  ogImage?: string;
 }
 
 const {
   title = 'RAWTÍK – Raw dorty a vánoční cukroví bez výčitek | Praha 7',
   description = 'Ručně vyráběné raw dorty, dezerty a vánoční cukroví bez lepku a laktózy, slazené pouze datlemi a raw medem od včelaře. Osobní odběr Praha 7 – Holešovice.',
   currentPath = '/',
+  ogImage = SITE.christmasSeason
+    ? '/images/cukrovi/uvodni-cukrovi.webp'
+    : '/images/dorty/uvodni-dort.webp',
 } = Astro.props;
 
 const now = new Date();
 const buildTime = now.toISOString();
 const buildTimeFormatted = now.toUTCString();
 const ogImageUrl = Astro.site
-  ? new URL(withBase('/images/dorty/uvodni-dort.webp'), Astro.site).toString()
-  : withBase('/images/dorty/uvodni-dort.webp');
+  ? new URL(withBase(ogImage), Astro.site).toString()
+  : withBase(ogImage);
 ---
 
 <!doctype html>

@@ -3,8 +3,11 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PageHero from '../components/PageHero.astro';
 import OrderCta from '../components/OrderCta.astro';
-import PhotoPlaceholder from '../components/ui/PhotoPlaceholder.astro';
-import { CHRISTMAS_BOX_PRICES, CHRISTMAS_COOKIES } from '../data/products';
+import {
+  CHRISTMAS_BOX_GALLERY,
+  CHRISTMAS_BOX_PRICES,
+  CHRISTMAS_COOKIES,
+} from '../data/products';
 import { withBase } from '../data/site';
 ---
 
@@ -12,6 +15,7 @@ import { withBase } from '../data/site';
   title="Vánoční cukroví | RAWTÍK – Raw cukroví bez lepku a laktózy"
   description="Ručně vyráběné vánoční raw cukroví slazené datlemi a medem od včelaře. 5 druhů v krabičkách 300 g, 500 g a 1 000 g."
   currentPath="/vanocni-cukrovi"
+  ogImage="/images/cukrovi/uvodni-cukrovi.webp"
 >
   <section class="pt-6 pb-12 sm:pt-10 sm:pb-16">
     <div class="max-w-5xl mx-auto px-4">
@@ -26,7 +30,8 @@ import { withBase } from '../data/site';
       <PageHero
         title="Vánoční cukroví"
         lead="Vánoční cukroví z kvalitních surovin, slazené datlemi a medem od včelaře. Přirozeně bez lepku a laktózy."
-        placeholderLabel="Úvodní foto: vánoční krabička s cukrovím"
+        imageSrc="/images/cukrovi/uvodni-cukrovi.webp"
+        imageAlt="Vánoční krabička raw cukroví Rawtík – mix 5 druhů"
         viewTransitionName="cat-vanocni-cukrovi"
       >
         <p class="inline-flex items-baseline gap-2 px-3.5 py-2 rounded-xl bg-surface border border-line text-sm text-ink">
@@ -43,7 +48,7 @@ import { withBase } from '../data/site';
               <div class="py-3 sm:py-1 sm:px-4 flex sm:flex-col items-center justify-between sm:justify-center gap-2">
                 <div class="text-left sm:text-center">
                   <p class="font-display text-lg font-bold text-ink">{box.weight}</p>
-                  <p class="text-xs text-ink-muted">Mix 5 druhů</p>
+                  <p class="text-xs text-ink-muted">{box.note}</p>
                 </div>
                 <p class="font-display text-xl sm:text-2xl font-bold text-brand">{box.price}</p>
               </div>
@@ -63,25 +68,16 @@ import { withBase } from '../data/site';
           {
             CHRISTMAS_COOKIES.map((cookie) => (
               <article class="reveal rounded-[var(--radius-card)] bg-surface border border-line p-4 sm:p-5 flex gap-4 items-start">
-                {cookie.photo ? (
-                  <div class="shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-xl overflow-hidden border border-line bg-sand">
-                    <img
-                      src={withBase(cookie.photo.src)}
-                      alt={cookie.photo.alt}
-                      loading="lazy"
-                      width="240"
-                      height="240"
-                      class="w-full h-full object-cover"
-                    />
-                  </div>
-                ) : (
-                  <PhotoPlaceholder
-                    aspect="1/1"
-                    label="Foto druhu"
-                    compact
-                    class="shrink-0 w-24 h-24 sm:w-28 sm:h-28 rounded-xl"
+                <div class="shrink-0 w-28 h-28 sm:w-32 sm:h-32 rounded-xl overflow-hidden border border-line bg-sand">
+                  <img
+                    src={withBase(cookie.photo.src)}
+                    alt={cookie.photo.alt}
+                    loading="lazy"
+                    width="256"
+                    height="256"
+                    class="w-full h-full object-cover"
                   />
-                )}
+                </div>
 
                 <div class="min-w-0">
                   <h3 class="font-display text-xl font-bold text-ink">{cookie.name}</h3>
@@ -98,17 +94,37 @@ import { withBase } from '../data/site';
         </div>
       </div>
 
-      <!-- Hotové krabičky (decentní placeholdery dle D2) -->
+      <!-- Hotové krabičky -->
       <div class="mt-12">
-        <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink mb-4">Hotové krabičky</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="mb-6">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Hotové krabičky</h2>
+          <p class="text-sm text-ink-muted mt-1">Každá krabička obsahuje mix všech 5 druhů v dárkovém balení</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
           {
-            ['Krabička 300 g', 'Krabička 500 g', 'Krabička 1 000 g'].map((boxLabel) => (
-              <PhotoPlaceholder
-                aspect="4/3"
-                label={`Foto: ${boxLabel}`}
-                class="reveal rounded-[var(--radius-card)]"
-              />
+            CHRISTMAS_BOX_GALLERY.map((box) => (
+              <article class="reveal rounded-[var(--radius-card)] overflow-hidden bg-surface border border-line flex flex-col">
+                <div class="aspect-[6/5] bg-sand overflow-hidden">
+                  <img
+                    src={withBase(box.photo.src)}
+                    alt={box.photo.alt}
+                    loading="lazy"
+                    width="800"
+                    height="667"
+                    class="w-full h-full object-cover"
+                    style={box.photo.objectPosition ? `object-position: ${box.photo.objectPosition}` : undefined}
+                  />
+                </div>
+                <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <h3 class="font-display text-xl font-bold text-ink">{box.title}</h3>
+                    <p class="mt-1.5 text-sm text-ink-soft leading-relaxed">{box.description}</p>
+                  </div>
+                  <p class="pt-3 border-t border-line text-sm font-semibold text-brand">
+                    {box.price}
+                  </p>
+                </div>
+              </article>
             ))
           }
         </div>

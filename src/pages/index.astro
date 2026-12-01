@@ -2,9 +2,15 @@
 import Layout from '../layouts/Layout.astro';
 import OrderSection from '../components/OrderSection.astro';
 import Button from '../components/ui/Button.astro';
-import PhotoPlaceholder from '../components/ui/PhotoPlaceholder.astro';
 import { ABOUT_PARAGRAPHS, OFFER_CATEGORIES } from '../data/products';
 import { SITE, withBase } from '../data/site';
+
+const heroImageSrc = SITE.christmasSeason
+  ? '/images/cukrovi/uvodni-cukrovi.webp'
+  : '/images/dorty/uvodni-dort.webp';
+const heroImageAlt = SITE.christmasSeason
+  ? 'Vánoční krabička raw cukroví Rawtík – mix 5 druhů'
+  : 'Celý raw dort Rawtík zdobený ovocem a ořechy';
 ---
 
 <Layout
@@ -65,14 +71,18 @@ import { SITE, withBase } from '../data/site';
           </div>
         </div>
 
-        <!-- Pravý vizuál: decentní placeholder krabičky dle náčrtku (D3) -->
+        <!-- Pravý vizuál: vánoční krabička / celý dort dle sezóny -->
         <div class="lg:col-span-6">
-          <PhotoPlaceholder
-            aspect="4/3"
-            label="Úvodní foto: vánoční krabička s cukrovím"
-            class="rounded-[var(--radius-card)]"
-            viewTransitionName={SITE.christmasSeason ? 'cat-vanocni-cukrovi' : undefined}
-          />
+          <div class="rounded-[var(--radius-card)] overflow-hidden border border-line bg-sand aspect-[4/3]">
+            <img
+              src={withBase(heroImageSrc)}
+              alt={heroImageAlt}
+              fetchpriority="high"
+              width="1200"
+              height="900"
+              class="w-full h-full object-cover"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -101,22 +111,15 @@ import { SITE, withBase } from '../data/site';
                 class="aspect-[4/3] bg-sand overflow-hidden"
                 style={`view-transition-name: cat-${category.id}`}
               >
-                {category.image ? (
-                  <img
-                    src={withBase(category.image.src)}
-                    alt={category.image.alt}
-                    loading="lazy"
-                    width="800"
-                    height="600"
-                    class="w-full h-full object-cover"
-                  />
-                ) : (
-                  <PhotoPlaceholder
-                    aspect="4/3"
-                    label="Foto: vánoční raw cukroví"
-                    class="border-0 w-full h-full"
-                  />
-                )}
+                <img
+                  src={withBase(category.image.src)}
+                  alt={category.image.alt}
+                  loading="lazy"
+                  width="800"
+                  height="600"
+                  class="w-full h-full object-cover"
+                  style={category.image.objectPosition ? `object-position: ${category.image.objectPosition}` : undefined}
+                />
               </div>
 
               <div class="p-5 flex-1 flex flex-col justify-between gap-4">

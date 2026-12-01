@@ -2,6 +2,17 @@ export interface ProductPhoto {
   src: string;
   alt: string;
   caption?: string;
+  objectPosition?: string;
+}
+
+export interface OfferCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  priceFrom: string;
+  path: string;
+  badge: string;
+  image: ProductPhoto;
 }
 
 export interface ChristmasCookie {
@@ -9,7 +20,15 @@ export interface ChristmasCookie {
   name: string;
   ingredients: string;
   note?: string;
-  photo?: ProductPhoto;
+  photo: ProductPhoto;
+}
+
+export interface ChristmasBoxItem {
+  id: string;
+  title: string;
+  price: string;
+  description: string;
+  photo: ProductPhoto;
 }
 
 export interface WholeCake {
@@ -34,7 +53,7 @@ export const ABOUT_PARAGRAPHS = [
   'Ať už si dopřejete kousek dortu ke kávě, nebo objednáte celý dort pro své blízké, chceme, aby vám každé sousto přineslo radost a dobrý pocit.',
 ] as const;
 
-export const OFFER_CATEGORIES = [
+export const OFFER_CATEGORIES: readonly OfferCategory[] = [
   {
     id: 'vanocni-cukrovi',
     title: 'Vánoční cukroví',
@@ -42,7 +61,11 @@ export const OFFER_CATEGORIES = [
     priceFrom: 'od 500 Kč',
     path: '/vanocni-cukrovi',
     badge: 'Vánoce 2026',
-    image: null as ProductPhoto | null,
+    image: {
+      src: '/images/cukrovi/krabicky-otevrene.webp',
+      alt: 'Otevřené vánoční krabičky 500 g a 300 g s raw cukrovím Rawtík',
+      objectPosition: '50% 78%',
+    },
   },
   {
     id: 'cele-dorty',
@@ -68,12 +91,12 @@ export const OFFER_CATEGORIES = [
       alt: 'Jednotlivé klínky raw dezertů Rawtík',
     },
   },
-] as const;
+];
 
 export const CHRISTMAS_BOX_PRICES = [
-  { weight: '300 g', price: '500 Kč', highlight: false },
-  { weight: '500 g', price: '800 Kč', highlight: true },
-  { weight: '1 000 g', price: '1 600 Kč', highlight: false },
+  { weight: '300 g', price: '500 Kč', note: 'Mix 5 druhů', highlight: false },
+  { weight: '500 g', price: '800 Kč', note: 'Mix 5 druhů', highlight: true },
+  { weight: '1 000 g', price: '1 600 Kč', note: 'Mix 5 druhů • 2× 500g krabička', highlight: false },
 ] as const;
 
 export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
@@ -82,18 +105,30 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
     name: 'Arašídové košíčky s čokoládou',
     ingredients:
       'Mandle, datle, kešu, 100% arašídové máslo, raw med, Maldonská mořská sůl, kokosový olej, kakao, arašídy.',
+    photo: {
+      src: '/images/cukrovi/arasidove-kosicky.webp',
+      alt: 'Arašídové košíčky s čokoládou',
+    },
   },
   {
     id: 'oriskove-rohlicky',
     name: 'Oříškové rohlíčky',
     ingredients:
       'Lískové ořechy, vlašské ořechy, datle, vanilka, Maldonská mořská sůl, kokosový květový cukr, strouhaný kokos.',
+    photo: {
+      src: '/images/cukrovi/oriskove-rohlicky.webp',
+      alt: 'Oříškové rohlíčky s čokoládovou polevou',
+    },
   },
   {
     id: 'pistaciove-kornoutky',
     name: 'Pistáciové kornoutky s malinami',
     ingredients:
       'Pistácie, kešu, mandle, datle, maliny, raw med, citron, kokosový olej, dračí ovoce.',
+    photo: {
+      src: '/images/cukrovi/pistaciove-kornoutky.webp',
+      alt: 'Pistáciové kornoutky s malinovým krémem a pistáciemi',
+    },
   },
   {
     id: 'karamelove-tartaletky',
@@ -101,12 +136,54 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
     ingredients:
       'Mandle, kokosový olej, raw med, 100% arašídové máslo, vanilka, kakao, kokos.',
     note: 'Maliny na posypání podle aktuálního zdobení.',
+    photo: {
+      src: '/images/cukrovi/karamelove-tartaletky.webp',
+      alt: 'Karamelové tartaletky zdobené hořkou čokoládou',
+    },
   },
   {
     id: 'pernickove-orechy',
     name: 'Perníčkové ořechy',
     ingredients:
       'Pekanové ořechy, vlašské ořechy, datle, skořice, kešu, raw med, perníkové koření, kokosový olej.',
+    photo: {
+      src: '/images/cukrovi/pernickove-orechy.webp',
+      alt: 'Perníčkové ořechy plněné krémem',
+    },
+  },
+];
+
+export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
+  {
+    id: 'krabicka-300g',
+    title: 'Krabička 300 g',
+    price: '500 Kč',
+    description: 'Kompaktní mix všech 5 druhů vánočního cukroví.',
+    photo: {
+      src: '/images/cukrovi/krabicka-300g.webp',
+      alt: 'Krabička 300 g vánočního raw cukroví Rawtík',
+    },
+  },
+  {
+    id: 'krabicka-500g',
+    title: 'Krabička 500 g',
+    price: '800 Kč',
+    description: 'Nejoblíbenější velikost – bohatý mix všech 5 druhů.',
+    photo: {
+      src: '/images/cukrovi/krabicka-500g.webp',
+      alt: 'Krabička 500 g vánočního raw cukroví Rawtík',
+      objectPosition: '50% 65%',
+    },
+  },
+  {
+    id: 'darkove-baleni',
+    title: 'Dárkové balení (i 1 000 g)',
+    price: '1 600 Kč / 1 kg',
+    description: 'Uzavřené krabičky s logem Rawtík. Variantu 1 000 g balíme do dvou 500g krabiček.',
+    photo: {
+      src: '/images/cukrovi/krabicky-zavrene.webp',
+      alt: 'Uzavřené dárkové krabičky s logem Rawtík (500 g a 300 g)',
+    },
   },
 ];
 
