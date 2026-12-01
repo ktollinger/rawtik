@@ -20,8 +20,8 @@ const heroImageAlt = SITE.christmasSeason
   <!-- 1. DOMŮ (Úvodní Hero s jemným tónovým přechodem krém → perník) -->
   <section class="pt-8 pb-12 sm:pt-14 sm:pb-16 border-b border-line bg-gradient-to-b from-cream to-sand/45">
     <div class="max-w-5xl mx-auto px-4">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <div class="lg:col-span-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-x-10 lg:gap-y-7 items-center">
+        <div class="lg:col-span-6 lg:col-start-1 lg:row-start-1 lg:self-end">
           <h1 class="font-display text-4xl sm:text-5xl font-bold text-ink leading-[1.1] tracking-tight">
             {
               SITE.christmasSeason ? (
@@ -62,19 +62,10 @@ const heroImageAlt = SITE.christmasSeason
               </div>
             )
           }
-
-          <div class="mt-7">
-            <Button href="#nabidka" variant="primary" size="lg" class="w-full sm:w-auto">
-              <span>Prohlédnout nabídku</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                <path d="M19 9l-7 7-7-7" />
-              </svg>
-            </Button>
-          </div>
         </div>
 
         <!-- Pravý vizuál: vánoční krabička / celý dort dle sezóny -->
-        <div class="lg:col-span-6">
+        <div class="lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:row-span-2">
           <div class="rounded-[var(--radius-card)] overflow-hidden border border-line bg-sand aspect-[4/3]">
             <img
               src={withBase(heroImageSrc)}
@@ -85,6 +76,15 @@ const heroImageAlt = SITE.christmasSeason
               class="w-full h-full object-cover"
             />
           </div>
+        </div>
+
+        <div class="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
+          <Button href="#nabidka" variant="primary" size="lg" class="w-full sm:w-auto">
+            <span>Prohlédnout nabídku</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path d="M19 9l-7 7-7-7" />
+            </svg>
+          </Button>
         </div>
       </div>
     </div>
