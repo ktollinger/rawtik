@@ -1,10 +1,8 @@
 ---
 import '@fontsource-variable/fraunces';
-import '@fontsource-variable/playfair-display';
 import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import HeaderDrawer from '../components/HeaderDrawer.astro';
-import FontSwitcher from '../components/FontSwitcher.astro';
 import { SITE, withBase } from '../data/site';
 
 interface Props {
@@ -47,16 +45,8 @@ const ogImageUrl = Astro.site
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
-    <script is:inline>
-      try {
-        if (localStorage.getItem('rawtik-preview-font') === 'playfair') {
-          document.documentElement.dataset.font = 'playfair';
-        }
-      } catch {}
-    </script>
   </head>
   <body class="bg-cream text-ink antialiased selection:bg-brand selection:text-white min-h-svh flex flex-col">
-    <FontSwitcher />
     <HeaderDrawer currentPath={currentPath} />
 
     <main class="flex-1">

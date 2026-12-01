@@ -14,18 +14,10 @@
   --color-line: #e8e2d8;
 
   --font-sans: 'Plus Jakarta Sans Variable', system-ui, -apple-system, sans-serif;
-  --font-display: var(--display-face), Georgia, serif;
+  --font-display: 'Fraunces Variable', Georgia, serif;
 
   --radius-card: 1rem;
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-:root {
-  --display-face: 'Fraunces Variable';
-}
-
-:root[data-font='playfair'] {
-  --display-face: 'Playfair Display Variable';
 }
 
 @layer base {
