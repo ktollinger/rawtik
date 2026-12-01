@@ -157,7 +157,7 @@ export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
     id: 'krabicka-300g',
     title: 'Krabička 300 g',
     price: '500 Kč',
-    description: 'Kompaktní mix všech 5 druhů vánočního cukroví.',
+    description: 'Kompaktní mix vánočního cukroví',
     photo: {
       src: '/images/cukrovi/krabicka-300g.webp',
       alt: 'Krabička 300 g vánočního raw cukroví Rawtík',
@@ -167,7 +167,7 @@ export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
     id: 'krabicka-500g',
     title: 'Krabička 500 g',
     price: '800 Kč',
-    description: 'Nejoblíbenější velikost – bohatý mix všech 5 druhů.',
+    description: 'Nejoblíbenější varianta',
     photo: {
       src: '/images/cukrovi/krabicka-500g.webp',
       alt: 'Krabička 500 g vánočního raw cukroví Rawtík',
@@ -175,13 +175,13 @@ export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
     },
   },
   {
-    id: 'darkove-baleni',
-    title: 'Dárkové balení (i 1 000 g)',
-    price: '1 600 Kč / 1 kg',
-    description: 'Uzavřené krabičky s logem Rawtík. Variantu 1 000 g balíme do dvou 500g krabiček.',
+    id: 'krabicka-1000g',
+    title: 'Balení 1000 g',
+    price: '1 600 Kč',
+    description: 'Balíme do dvou 500g krabiček.',
     photo: {
-      src: '/images/cukrovi/krabicky-zavrene.webp',
-      alt: 'Uzavřené dárkové krabičky s logem Rawtík (500 g a 300 g)',
+      src: '/images/cukrovi/krabicka-1000g.webp',
+      alt: 'Dvě otevřené 500g krabičky vánočního raw cukroví Rawtík (celkem 1 000 g)',
     },
   },
 ];
