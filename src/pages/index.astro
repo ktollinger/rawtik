@@ -11,6 +11,7 @@ const heroImageSrc = SITE.christmasSeason
 const heroImageAlt = SITE.christmasSeason
   ? 'Vánoční krabička raw cukroví Rawtík – mix 5 druhů'
   : 'Celý raw dort Rawtík zdobený ovocem a ořechy';
+const heroCtaHref = SITE.christmasSeason ? '/vanocni-cukrovi' : '#nabidka';
 ---
 
 <Layout
@@ -79,10 +80,10 @@ const heroImageAlt = SITE.christmasSeason
         </div>
 
         <div class="lg:col-span-6 lg:col-start-1 lg:row-start-2 lg:self-start">
-          <Button href="#nabidka" variant="primary" size="lg" class="w-full sm:w-auto">
+          <Button href={heroCtaHref} variant="primary" size="lg" class="w-full sm:w-auto">
             <span>Prohlédnout nabídku</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M19 9l-7 7-7-7" />
+              <path d={SITE.christmasSeason ? 'M9 5l7 7-7 7' : 'M19 9l-7 7-7-7'} />
             </svg>
           </Button>
         </div>
