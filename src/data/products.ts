@@ -70,6 +70,7 @@ export interface DessertSlice {
   id: string;
   name: string;
   note: string;
+  allergens: readonly AllergenCode[];
   photo: ProductPhoto;
 }
 
@@ -525,6 +526,7 @@ export const DESSERT_SLICES: DessertSlice[] = [
     id: 'snickers-slany-arasid',
     name: 'Snickers / Slaný arašíd',
     note: 'Mandle, datle, kešu, arašídy, raw med, sůl, kokosový olej, kakao.',
+    allergens: [5, 8],
     photo: {
       src: '/images/dezerty/snickers-klinek.webp',
       alt: 'Klínek Snickers / Slaný arašíd',
@@ -534,6 +536,7 @@ export const DESSERT_SLICES: DessertSlice[] = [
     id: 'makovy-dezert',
     name: 'Makový dezert',
     note: 'Kešu, kokos, mák, datle, citrón, raw med, švestky, višně, mandle.',
+    allergens: [8],
     photo: {
       src: '/images/dezerty/makovy-klinek.webp',
       alt: 'Klínek Makového dezertu',
@@ -542,7 +545,8 @@ export const DESSERT_SLICES: DessertSlice[] = [
   {
     id: 'ovocny-dort',
     name: 'Ovocný dort (dle denní nabídky)',
-    note: 'Aktuální ovocná příchuť z naší stálé nabídky (malinový, borůvkový, mangový, citrónový nebo višňový). Složení je stejné jako u celých dortů.',
+    note: 'Aktuální ovocná příchuť z naší stálé nabídky (malinový, borůvkový, mangový, citrónový, višňový nebo pomerančový). Složení je stejné jako u celých dortů.',
+    allergens: [8],
     photo: {
       src: '/images/dezerty/ovocny-klinek.webp',
       alt: 'Klínek ovocného raw dortu',
