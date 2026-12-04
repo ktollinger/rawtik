@@ -72,7 +72,7 @@ export const NAV_ITEMS = [
     children: [
       { label: '1. Vánoční cukroví', path: '/vanocni-cukrovi' },
       { label: '2. Celé dorty', path: '/cele-dorty' },
-      { label: '3. Dezerty (klínky)', path: '/dezerty' },
+      { label: '3. Dezerty', path: '/dezerty' },
     ],
   },
   { label: 'Jak objednat a převzetí', path: '/#jak-objednat' },
