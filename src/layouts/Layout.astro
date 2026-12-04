@@ -31,6 +31,7 @@ const {
 const now = new Date();
 const buildTime = now.toISOString();
 const buildTimeFormatted = now.toUTCString();
+const isPreviewDeploy = Astro.site?.hostname !== 'rawtik.cz';
 const canonicalUrl = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : Astro.url.pathname;
@@ -80,6 +81,7 @@ const bakeryJsonLd = {
     <link rel="canonical" href={canonicalUrl} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <meta name="generator" content={Astro.generator} />
+    {isPreviewDeploy && <meta name="robots" content="noindex, nofollow" />}
     <meta name="build-time" content={buildTime} />
     <!-- Build timestamp: {buildTimeFormatted} -->
     <title>{title}</title>
