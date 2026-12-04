@@ -5,7 +5,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || 'https://ktollinger.github.io',
+  site: process.env.SITE_URL || 'https://rawtik.cz',
   base: process.env.BASE_PATH || '/',
   integrations: [sitemap()],
   vite: {

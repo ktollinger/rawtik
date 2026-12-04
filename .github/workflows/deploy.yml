@@ -37,7 +37,8 @@ jobs:
 
       - name: Build site
         env:
-          BASE_PATH: '/${{ github.event.repository.name }}/'
+          SITE_URL: 'https://rawtik.cz'
+          BASE_PATH: '/'
         run: pnpm run build
 
       - name: Upload artifact
