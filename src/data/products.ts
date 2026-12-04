@@ -271,9 +271,24 @@ export const WHOLE_CAKES: WholeCake[] = [
     allergens: [8],
     photos: [
       {
-        src: '/images/dorty/boruvkovy.webp',
-        alt: 'Borůvkový raw dort',
+        src: '/images/dorty/boruvkovy-nova-verze.webp',
+        alt: 'Borůvkový raw dort s mramorováním a pralinkami',
         caption: 'Borůvkový dort',
+      },
+      {
+        src: '/images/dorty/boruvkovy-2.webp',
+        alt: 'Borůvkový raw dort – detail zdobení pralinkami',
+        caption: 'Detail zdobení pralinkami',
+      },
+      {
+        src: '/images/dorty/boruvkovy-3.webp',
+        alt: 'Borůvkový raw dort – detail okraje a zdobení',
+        caption: 'Borůvkový dort – detail',
+      },
+      {
+        src: '/images/dorty/boruvkovy.webp',
+        alt: 'Borůvkový raw dort – další varianta zdobení',
+        caption: 'Další varianta zdobení',
       },
     ],
   },
