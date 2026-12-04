@@ -227,7 +227,7 @@ export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
 export const CAKE_PRICES = [
   { label: 'Dort 18 cm', portions: '6–8 klínků', price: '750 Kč' },
   { label: 'Dort 24 cm', portions: '12 klínků', price: '1 200 Kč' },
-  { label: 'Extra zdobení', portions: 'bohatší ovocné / ořechové', price: '+100 Kč' },
+  { label: 'Zdobení na přání', portions: 'pralinky a ovoce dle výběru, nápisy a čísla', price: '+100 Kč' },
 ] as const;
 
 export const WHOLE_CAKES: WholeCake[] = [
