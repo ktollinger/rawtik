@@ -11,6 +11,24 @@ interface Props {
 }
 
 const { items } = Astro.props;
+
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map((item, idx) => {
+    const resolvedPath = item.href ? withBase(item.href) : Astro.url.pathname;
+    const itemUrl = Astro.site
+      ? new URL(resolvedPath, Astro.site).toString()
+      : resolvedPath;
+
+    return {
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.label,
+      item: itemUrl,
+    };
+  }),
+};
 ---
 
 <nav aria-label="Drobečková navigace" class="text-xs sm:text-sm text-ink-muted mb-5">
@@ -29,3 +47,4 @@ const { items } = Astro.props;
     ))
   }
 </nav>
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbJsonLd)} />

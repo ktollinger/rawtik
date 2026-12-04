@@ -10,23 +10,65 @@ interface Props {
   description?: string;
   currentPath?: string;
   ogImage?: string;
+  ogImageAlt?: string;
 }
+
+const DEFAULT_DESCRIPTION =
+  'Ručně vyráběné raw dorty, dezerty a vánoční cukroví bez lepku a laktózy, slazené pouze datlemi a raw medem od včelaře. Osobní odběr Praha 7 – Holešovice.';
 
 const {
   title = 'RAWTÍK – Raw dorty a vánoční cukroví bez výčitek | Praha 7',
-  description = 'Ručně vyráběné raw dorty, dezerty a vánoční cukroví bez lepku a laktózy, slazené pouze datlemi a raw medem od včelaře. Osobní odběr Praha 7 – Holešovice.',
+  description = DEFAULT_DESCRIPTION,
   currentPath = '/',
   ogImage = SITE.christmasSeason
     ? '/images/cukrovi/uvodni-cukrovi.webp'
     : '/images/dorty/uvodni-dort.webp',
+  ogImageAlt = SITE.christmasSeason
+    ? 'Vánoční krabička raw cukroví Rawtík'
+    : 'Ručně vyráběný raw dort Rawtík',
 } = Astro.props;
 
 const now = new Date();
 const buildTime = now.toISOString();
 const buildTimeFormatted = now.toUTCString();
+const canonicalUrl = Astro.site
+  ? new URL(Astro.url.pathname, Astro.site).toString()
+  : Astro.url.pathname;
+const siteHomeUrl = Astro.site
+  ? new URL(withBase('/'), Astro.site).toString()
+  : withBase('/');
 const ogImageUrl = Astro.site
   ? new URL(withBase(ogImage), Astro.site).toString()
   : withBase(ogImage);
+
+const bakeryJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  '@id': `${siteHomeUrl}#bakery`,
+  name: SITE.brand,
+  description: DEFAULT_DESCRIPTION,
+  url: siteHomeUrl,
+  image: ogImageUrl,
+  telephone: SITE.phoneDisplay,
+  email: SITE.email,
+  sameAs: [SITE.instagramUrl],
+  priceRange: '$$',
+  servesCuisine: ['Raw', 'Bezlepkové', 'Bez laktózy'],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: SITE.location,
+    addressRegion: 'Praha',
+    addressCountry: 'CZ',
+  },
+  areaServed: {
+    '@type': 'City',
+    name: 'Praha',
+  },
+  founder: {
+    '@type': 'Person',
+    name: SITE.owner,
+  },
+};
 ---
 
 <!doctype html>
@@ -35,16 +77,26 @@ const ogImageUrl = Astro.site
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
     <meta name="generator" content={Astro.generator} />
     <meta name="build-time" content={buildTime} />
     <!-- Build timestamp: {buildTimeFormatted} -->
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:site_name" content={SITE.brand} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="cs_CZ" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(bakeryJsonLd)} />
   </head>
   <body class="bg-cream text-ink antialiased selection:bg-brand selection:text-white min-h-svh flex flex-col">
     <HeaderDrawer currentPath={currentPath} />
