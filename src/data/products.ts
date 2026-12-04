@@ -326,9 +326,14 @@ export const WHOLE_CAKES: WholeCake[] = [
     allergens: [8],
     photos: [
       {
-        src: '/images/dorty/citronovy.webp',
-        alt: 'Citrónový raw dort',
+        src: '/images/dorty/citronovy-1.webp',
+        alt: 'Citrónový raw dort zdobený citrusovými plátky a květy',
         caption: 'Citrónový dort',
+      },
+      {
+        src: '/images/dorty/citronovy.webp',
+        alt: 'Citrónový raw dort – další varianta zdobení',
+        caption: 'Další varianta zdobení',
       },
       {
         src: '/images/dorty/citronovy-klinek.webp',
