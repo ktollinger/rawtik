@@ -301,9 +301,19 @@ export const WHOLE_CAKES: WholeCake[] = [
     allergens: [8],
     photos: [
       {
-        src: '/images/dorty/mangovy.webp',
-        alt: 'Mangový raw dort',
+        src: '/images/dorty/mangovy-1.webp',
+        alt: 'Mangový raw dort zdobený pralinkami a lyofilizovaným ovocem',
         caption: 'Mangový dort',
+      },
+      {
+        src: '/images/dorty/mangovy-2.webp',
+        alt: 'Mangový raw dort – pohled z boku v krabičce',
+        caption: 'Mangový dort – pohled z boku',
+      },
+      {
+        src: '/images/dorty/mangovy.webp',
+        alt: 'Mangový raw dort – další varianta zdobení',
+        caption: 'Další varianta zdobení',
       },
     ],
   },
