@@ -91,7 +91,7 @@ const cakesWithBase = WHOLE_CAKES.map((cake) => ({
           CAKE_PRICES.map((row) => (
             <div class="rounded-xl bg-cream border border-line p-2.5">
               <p class="text-xs font-semibold text-ink-soft">{row.label}</p>
-              <p class="font-display text-base sm:text-lg font-bold text-brand mt-0.5">{row.price}</p>
+              <p class="font-display text-base sm:text-lg font-bold text-brand mt-0.5 whitespace-nowrap">{row.price}</p>
               <p class="text-xs text-ink-muted">{row.portions}</p>
             </div>
           ))

@@ -70,7 +70,7 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
                   <p class="font-display text-lg font-bold text-ink">{box.weight}</p>
                   <p class="text-xs text-ink-muted">{box.note}</p>
                 </div>
-                <p class="font-display text-xl sm:text-2xl font-bold text-brand">{box.price}</p>
+                <p class="font-display text-xl sm:text-2xl font-bold text-brand whitespace-nowrap shrink-0">{box.price}</p>
               </div>
             ))
           }
@@ -109,7 +109,7 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
                   <p class="mt-1.5 text-sm text-ink-soft leading-relaxed">{box.description}</p>
                 </div>
                 <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
-                  <span class="font-display text-lg font-bold text-brand">{box.price}</span>
+                  <span class="font-display text-lg font-bold text-brand whitespace-nowrap shrink-0">{box.price}</span>
                   <a
                     href={getWhatsAppUrl(box.whatsappMessage)}
                     target="_blank"
