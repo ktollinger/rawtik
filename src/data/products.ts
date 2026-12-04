@@ -135,7 +135,7 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
     id: 'karamelove-tartaletky',
     name: 'Karamelové tartaletky',
     ingredients:
-      'Mandle, kokosový olej, raw med, 100% arašídové máslo, vanilka, kakao, kokos.',
+      'Mandle, kokosový olej, bio javorový sirup, raw med, 100% arašídové máslo, vanilka, kakao, kokos.',
     note: 'Maliny na posypání podle aktuálního zdobení.',
     photo: {
       src: '/images/cukrovi/karamelove-tartaletky.webp',
@@ -146,7 +146,7 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
     id: 'pernickove-orechy',
     name: 'Perníčkové ořechy',
     ingredients:
-      'Pekanové ořechy, vlašské ořechy, datle, skořice, kešu, raw med, perníkové koření, kokosový olej.',
+      'Pekanové ořechy, datle, skořice, kešu, raw med, perníkové koření, kokosový olej.',
     photo: {
       src: '/images/cukrovi/pernickove-orechy.webp',
       alt: 'Perníčkové ořechy plněné krémem',
