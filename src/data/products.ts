@@ -398,7 +398,7 @@ export const WHOLE_CAKES: WholeCake[] = [
     name: 'Slaný arašíd / Snickers dort',
     category: 'neovocny',
     ingredients:
-      'Mandle, datle, kešu, arašídy, raw med, sůl, kokosový olej, kakao.',
+      'Mandle, datle, kešu, arašídy, raw med, Maldonská mořská sůl, kokosový olej, kakao.',
     allergens: [5, 8],
     photos: [
       {
@@ -432,7 +432,8 @@ export const WHOLE_CAKES: WholeCake[] = [
     id: 'cokoladovy',
     name: 'Čokoládový dort',
     category: 'neovocny',
-    ingredients: 'Mandle, kakao, datle, kešu, raw med, kokosový olej.',
+    ingredients:
+      'Mandle, kakao, datle, kešu, raw med, Maldonská mořská sůl, kokosový olej.',
     allergens: [8],
     photos: [
       {
@@ -525,7 +526,7 @@ export const DESSERT_SLICES: DessertSlice[] = [
   {
     id: 'snickers-slany-arasid',
     name: 'Snickers / Slaný arašíd',
-    note: 'Mandle, datle, kešu, arašídy, raw med, sůl, kokosový olej, kakao.',
+    note: 'Mandle, datle, kešu, arašídy, raw med, Maldonská mořská sůl, kokosový olej, kakao.',
     allergens: [5, 8],
     photo: {
       src: '/images/dezerty/snickers-klinek.webp',
