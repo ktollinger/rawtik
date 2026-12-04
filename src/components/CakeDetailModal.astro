@@ -211,14 +211,6 @@ const cakesWithBase = WHOLE_CAKES.map((cake) => ({
         img.className = 'w-full h-full object-cover';
         slide.appendChild(img);
 
-        if (photo.caption) {
-          const cap = document.createElement('p');
-          cap.textContent = photo.caption;
-          cap.className =
-            'absolute bottom-2.5 left-2.5 px-3 py-1 rounded-lg bg-ink/75 text-white text-xs backdrop-blur-xs';
-          slide.appendChild(cap);
-        }
-
         trackEl!.appendChild(slide);
 
         if (hasMultiple) {
