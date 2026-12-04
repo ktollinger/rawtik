@@ -62,6 +62,7 @@ export interface WholeCake {
   name: string;
   category: 'ovocny' | 'neovocny';
   ingredients: string;
+  allergens: readonly AllergenCode[];
   photos: ProductPhoto[];
 }
 
@@ -95,7 +96,7 @@ export const OFFER_CATEGORIES: readonly OfferCategory[] = [
   {
     id: 'cele-dorty',
     title: 'Celé dorty',
-    subtitle: '9 příchutí • velikosti 18 cm a 24 cm',
+    subtitle: '10 příchutí • velikosti 18 cm a 24 cm',
     priceFrom: 'od 750 Kč',
     path: '/cele-dorty',
     badge: 'Stálá nabídka',
@@ -237,6 +238,7 @@ export const WHOLE_CAKES: WholeCake[] = [
     category: 'ovocny',
     ingredients:
       'Mandle, datle, maliny, kešu, raw med, citrón, kokos, kokosový olej, pistácie, dračí ovoce.',
+    allergens: [8],
     photos: [
       {
         src: '/images/dorty/malinovy-24cm.webp',
@@ -266,6 +268,7 @@ export const WHOLE_CAKES: WholeCake[] = [
     category: 'ovocny',
     ingredients:
       'Kešu, mandle, datle, kakao, borůvky, raw med, citrón, kokos, kokosový olej.',
+    allergens: [8],
     photos: [
       {
         src: '/images/dorty/boruvkovy.webp',
@@ -280,6 +283,7 @@ export const WHOLE_CAKES: WholeCake[] = [
     category: 'ovocny',
     ingredients:
       'Kešu, datle, skořice, mango, raw med, citrón, kokos, kokosový olej.',
+    allergens: [8],
     photos: [
       {
         src: '/images/dorty/mangovy.webp',
@@ -294,6 +298,7 @@ export const WHOLE_CAKES: WholeCake[] = [
     category: 'ovocny',
     ingredients:
       'Kešu, datle, skořice, citrón, raw med, kokosový olej, kokos.',
+    allergens: [8],
     photos: [
       {
         src: '/images/dorty/citronovy.webp',
@@ -312,7 +317,8 @@ export const WHOLE_CAKES: WholeCake[] = [
     name: 'Višňový dort',
     category: 'ovocny',
     ingredients:
-      'Mandle, datle, kakao, višně, kokosový olej, raw med, citrón, kokos.',
+      'Mandle, datle, kakao, višně, kešu, kokosový olej, raw med, citrón, kokos.',
+    allergens: [8],
     photos: [
       {
         src: '/images/dorty/visnovy-1.webp',
@@ -332,11 +338,37 @@ export const WHOLE_CAKES: WholeCake[] = [
     ],
   },
   {
+    id: 'pomerancovy',
+    name: 'Pomerančový dort',
+    category: 'ovocny',
+    ingredients:
+      'Mandle, datle, kakao, pomeranč, kešu, kokosový olej, raw med, kokos, skořice.',
+    allergens: [8],
+    photos: [
+      {
+        src: '/images/dorty/pomerancovy-1.webp',
+        alt: 'Pomerančový raw dort zdobený pralinkami a citrusovými měsíčky',
+        caption: 'Pomerančový dort',
+      },
+      {
+        src: '/images/dorty/pomerancovy-2.webp',
+        alt: 'Pomerančový raw dort s pomerančovou kůrou a kakaovými boby',
+        caption: 'Pomerančový dort s pomerančovou kůrou',
+      },
+      {
+        src: '/images/dorty/pomerancovy-3.webp',
+        alt: 'Pomerančový raw dort – detail klínku na talířku',
+        caption: 'Detail v řezu (klínek)',
+      },
+    ],
+  },
+  {
     id: 'slany-arasid-snickers',
     name: 'Slaný arašíd / Snickers dort',
     category: 'neovocny',
     ingredients:
       'Mandle, datle, kešu, arašídy, raw med, sůl, kokosový olej, kakao.',
+    allergens: [5, 8],
     photos: [
       {
         src: '/images/dorty/snickers-1.webp',
@@ -370,6 +402,7 @@ export const WHOLE_CAKES: WholeCake[] = [
     name: 'Čokoládový dort',
     category: 'neovocny',
     ingredients: 'Mandle, kakao, datle, kešu, raw med, kokosový olej.',
+    allergens: [8],
     photos: [
       {
         src: '/images/dorty/cokoladovy-1.webp',
@@ -389,6 +422,7 @@ export const WHOLE_CAKES: WholeCake[] = [
     category: 'neovocny',
     ingredients:
       'Mandle, kokos, kakao, datle, kešu, citrón, jablečný ocet, raw med, kokosový olej.',
+    allergens: [8],
     photos: [
       {
         src: '/images/dorty/misa-dort.webp',
@@ -418,6 +452,7 @@ export const WHOLE_CAKES: WholeCake[] = [
     category: 'neovocny',
     ingredients:
       'Kešu, kokos, mák, datle, citrón, raw med, švestky, višně, mandle.',
+    allergens: [8],
     photos: [
       {
         src: '/images/dorty/makovy-1.webp',

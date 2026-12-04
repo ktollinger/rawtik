@@ -1,5 +1,5 @@
 ---
-import type { WholeCake } from '../data/products';
+import { ALLERGENS, highlightAllergensHtml, type WholeCake } from '../data/products';
 import { withBase } from '../data/site';
 
 interface Props {
@@ -44,8 +44,29 @@ const photoCount = cake.photos.length;
           {cake.name}
         </h3>
         <p class="mt-1 text-xs sm:text-sm text-ink-soft line-clamp-2 leading-relaxed">
-          {cake.ingredients}
+          <span set:html={highlightAllergensHtml(cake.ingredients)} />
         </p>
+        <div class="mt-2 flex items-center gap-1.5" aria-label="Alergeny">
+          <span class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+            Alergeny:
+          </span>
+          {cake.allergens.map((code) => {
+            const allergen = ALLERGENS[code];
+            return (
+              <span
+                title={`${allergen.code} – ${allergen.label}`}
+                class:list={[
+                  'inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold border',
+                  allergen.highlight
+                    ? 'bg-brand/10 text-brand border-brand/30'
+                    : 'bg-sand text-ink border-line',
+                ]}
+              >
+                {allergen.code}
+              </span>
+            );
+          })}
+        </div>
       </div>
       <span class="text-xs sm:text-sm font-semibold text-brand inline-flex items-center gap-1 pt-1">
         Detail a složení <span aria-hidden="true">→</span>
