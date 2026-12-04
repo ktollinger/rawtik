@@ -171,7 +171,7 @@ const cakesWithBase = WHOLE_CAKES.map((cake) => ({
       if (!cake) return;
 
       titleEl!.textContent = cake.name;
-      catEl!.textContent = cake.category === 'ovocny' ? 'Ovocný raw dort' : 'Neovocný raw dort';
+      catEl!.textContent = 'Celý raw dort';
       ingEl!.innerHTML = cake.ingredientsHtml;
 
       allergensEl!.replaceChildren();

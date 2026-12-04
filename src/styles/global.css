@@ -309,14 +309,6 @@ dialog.CakeModal::backdrop {
 }
 
 /* ==========================================================================
-   CSS-Only Cake Category Filter (:has())
-   ========================================================================== */
-.CakeCatalog:has(#filter-ovocny:checked) [data-cake-category='neovocny'],
-.CakeCatalog:has(#filter-neovocny:checked) [data-cake-category='ovocny'] {
-  display: none;
-}
-
-/* ==========================================================================
    Motion: Cross-Document View Transitions & Scroll-Driven Reveal
    ========================================================================== */
 @media (prefers-reduced-motion: no-preference) {

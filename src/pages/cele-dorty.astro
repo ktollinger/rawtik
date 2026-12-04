@@ -54,43 +54,11 @@ import { CAKE_PRICES, WHOLE_CAKES } from '../data/products';
         </div>
       </div>
 
-      <!-- Katalog dortů s čistě CSS filtrem (:has()) -->
-      <div class="CakeCatalog mt-12">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
-          <div>
-            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Příchutě v nabídce</h2>
-            <p class="text-sm text-ink-muted mt-1">10 druhů raw dortů bez lepku, laktózy a rafinovaného cukru</p>
-          </div>
-
-          <div
-            class="inline-flex p-1 rounded-full bg-sand border border-line self-start sm:self-auto"
-            role="radiogroup"
-            aria-label="Filtrovat druhy dortů"
-          >
-            <input type="radio" name="cake-filter" id="filter-all" class="peer/all sr-only" checked />
-            <label
-              for="filter-all"
-              class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-ink-soft cursor-pointer transition-colors peer-checked/all:bg-surface peer-checked/all:text-brand peer-checked/all:shadow-xs"
-            >
-              Vše (9)
-            </label>
-
-            <input type="radio" name="cake-filter" id="filter-ovocny" class="peer/fruit sr-only" />
-            <label
-              for="filter-ovocny"
-              class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-ink-soft cursor-pointer transition-colors peer-checked/fruit:bg-surface peer-checked/fruit:text-brand peer-checked/fruit:shadow-xs"
-            >
-              Ovocné (5)
-            </label>
-
-            <input type="radio" name="cake-filter" id="filter-neovocny" class="peer/nonfruit sr-only" />
-            <label
-              for="filter-neovocny"
-              class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-ink-soft cursor-pointer transition-colors peer-checked/nonfruit:bg-surface peer-checked/nonfruit:text-brand peer-checked/nonfruit:shadow-xs"
-            >
-              Neovocné (4)
-            </label>
-          </div>
+      <!-- Katalog dortů -->
+      <div class="mt-12">
+        <div class="mb-6">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Příchutě v nabídce</h2>
+          <p class="text-sm text-ink-muted mt-1">10 druhů raw dortů bez lepku, laktózy a rafinovaného cukru</p>
         </div>
 
         <div class="grid grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-6">
