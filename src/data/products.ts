@@ -15,10 +15,34 @@ export interface OfferCategory {
   image: ProductPhoto;
 }
 
+export type AllergenCode = 5 | 8;
+
+export interface AllergenInfo {
+  code: AllergenCode;
+  label: string;
+  highlight?: boolean;
+}
+
+export const ALLERGENS: Record<AllergenCode, AllergenInfo> = {
+  5: { code: 5, label: 'Podzemnice olejná (arašídy)', highlight: true },
+  8: { code: 8, label: 'Skořápkové plody' },
+};
+
+const ALLERGEN_INGREDIENTS_REGEX =
+  /(100%\s+arašídové\s+máslo|lískové\s+ořechy|pekanové\s+ořechy|mandle|kešu|arašídy|pistácie)/gi;
+
+export function highlightAllergensHtml(ingredients: string): string {
+  return ingredients.replace(
+    ALLERGEN_INGREDIENTS_REGEX,
+    '<strong class="font-semibold text-ink">$1</strong>',
+  );
+}
+
 export interface ChristmasCookie {
   id: string;
   name: string;
   ingredients: string;
+  allergens: readonly AllergenCode[];
   note?: string;
   photo: ProductPhoto;
 }
@@ -106,6 +130,7 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
     name: 'Arašídové košíčky s čokoládou',
     ingredients:
       'Mandle, datle, kešu, 100% arašídové máslo, raw med, Maldonská mořská sůl, kokosový olej, kakao, arašídy.',
+    allergens: [5, 8],
     photo: {
       src: '/images/cukrovi/arasidove-kosicky.webp',
       alt: 'Arašídové košíčky s čokoládou',
@@ -116,6 +141,7 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
     name: 'Oříškové rohlíčky',
     ingredients:
       'Lískové ořechy, datle, vanilka, Maldonská mořská sůl, kokosový květový cukr, strouhaný kokos, raw med, kakao, kokosový olej.',
+    allergens: [8],
     photo: {
       src: '/images/cukrovi/oriskove-rohlicky.webp',
       alt: 'Oříškové rohlíčky s čokoládovou polevou',
@@ -126,6 +152,7 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
     name: 'Pistáciové kornoutky s malinami',
     ingredients:
       'Pistácie, kešu, mandle, datle, maliny, raw med, citron, kokosový olej, dračí ovoce.',
+    allergens: [8],
     photo: {
       src: '/images/cukrovi/pistaciove-kornoutky.webp',
       alt: 'Pistáciové kornoutky s malinovým krémem a pistáciemi',
@@ -136,6 +163,7 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
     name: 'Karamelové tartaletky',
     ingredients:
       'Mandle, kokosový olej, bio javorový sirup, raw med, 100% arašídové máslo, vanilka, kakao, kokos.',
+    allergens: [5, 8],
     note: 'Maliny na posypání podle aktuálního zdobení.',
     photo: {
       src: '/images/cukrovi/karamelove-tartaletky.webp',
@@ -147,6 +175,7 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
     name: 'Perníčkové ořechy',
     ingredients:
       'Pekanové ořechy, datle, skořice, kešu, raw med, perníkové koření, kokosový olej.',
+    allergens: [8],
     photo: {
       src: '/images/cukrovi/pernickove-orechy.webp',
       alt: 'Perníčkové ořechy plněné krémem',

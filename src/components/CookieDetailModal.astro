@@ -1,9 +1,11 @@
 ---
-import { CHRISTMAS_COOKIES } from '../data/products';
+import { ALLERGENS, CHRISTMAS_COOKIES, highlightAllergensHtml } from '../data/products';
 import { withBase } from '../data/site';
 
 const cookiesWithBase = CHRISTMAS_COOKIES.map((cookie) => ({
   ...cookie,
+  ingredientsHtml: highlightAllergensHtml(cookie.ingredients),
+  allergenDetails: cookie.allergens.map((code) => ALLERGENS[code]),
   photo: {
     ...cookie.photo,
     src: withBase(cookie.photo.src),
@@ -77,8 +79,9 @@ const cookiesWithBase = CHRISTMAS_COOKIES.map((cookie) => ({
 
     <div class="mt-4 rounded-xl bg-cream border border-line p-4">
       <h4 class="text-xs font-semibold uppercase tracking-wider text-cinnamon mb-1">Složení</h4>
-      <p id="cookie-modal-ingredients" class="text-sm sm:text-base text-ink leading-relaxed"></p>
+      <p id="cookie-modal-ingredients" class="text-sm sm:text-base text-ink-soft leading-relaxed"></p>
       <p id="cookie-modal-note" class="mt-1.5 text-xs italic text-ink-muted hidden"></p>
+      <div id="cookie-modal-allergens" class="mt-2.5 flex items-center gap-1.5" aria-label="Alergeny"></div>
     </div>
   </div>
 </dialog>
@@ -86,10 +89,18 @@ const cookiesWithBase = CHRISTMAS_COOKIES.map((cookie) => ({
 <script id="cookies-catalog-data" type="application/json" set:html={JSON.stringify(cookiesWithBase)} />
 
 <script>
+  interface AllergenDetail {
+    code: number;
+    label: string;
+    highlight?: boolean;
+  }
+
   interface CookieItem {
     id: string;
     name: string;
     ingredients: string;
+    ingredientsHtml: string;
+    allergenDetails: AllergenDetail[];
     note?: string;
     photo: { src: string; alt: string };
   }
@@ -101,10 +112,11 @@ const cookiesWithBase = CHRISTMAS_COOKIES.map((cookie) => ({
   const imgEl = document.getElementById('cookie-modal-img') as HTMLImageElement | null;
   const ingredientsEl = document.getElementById('cookie-modal-ingredients');
   const noteEl = document.getElementById('cookie-modal-note');
+  const allergensEl = document.getElementById('cookie-modal-allergens');
   const prevBtn = document.getElementById('cookie-modal-prev');
   const nextBtn = document.getElementById('cookie-modal-next');
 
-  if (dataEl && dialog && titleEl && counterEl && imgEl && ingredientsEl && noteEl) {
+  if (dataEl && dialog && titleEl && counterEl && imgEl && ingredientsEl && noteEl && allergensEl) {
     const cookies: CookieItem[] = JSON.parse(dataEl.textContent || '[]');
     let currentIndex = 0;
 
@@ -116,7 +128,23 @@ const cookiesWithBase = CHRISTMAS_COOKIES.map((cookie) => ({
       counterEl!.textContent = `Druh ${currentIndex + 1} z ${cookies.length}`;
       imgEl!.src = cookie.photo.src;
       imgEl!.alt = cookie.photo.alt;
-      ingredientsEl!.textContent = cookie.ingredients;
+      ingredientsEl!.innerHTML = cookie.ingredientsHtml;
+
+      allergensEl!.replaceChildren();
+      const labelEl = document.createElement('span');
+      labelEl.className = 'text-[11px] font-semibold uppercase tracking-wide text-ink-muted';
+      labelEl.textContent = 'Alergeny:';
+      allergensEl!.appendChild(labelEl);
+
+      for (const a of cookie.allergenDetails) {
+        const badge = document.createElement('span');
+        badge.title = `${a.code} – ${a.label}`;
+        badge.textContent = String(a.code);
+        badge.className = a.highlight
+          ? 'inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold border bg-brand/10 text-brand border-brand/30'
+          : 'inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold border bg-sand text-ink border-line';
+        allergensEl!.appendChild(badge);
+      }
 
       if (cookie.note) {
         noteEl!.textContent = cookie.note;

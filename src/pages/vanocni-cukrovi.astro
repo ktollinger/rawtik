@@ -5,9 +5,11 @@ import PageHero from '../components/PageHero.astro';
 import OrderCta from '../components/OrderCta.astro';
 import CookieDetailModal from '../components/CookieDetailModal.astro';
 import {
+  ALLERGENS,
   CHRISTMAS_BOX_GALLERY,
   CHRISTMAS_BOX_PRICES,
   CHRISTMAS_COOKIES,
+  highlightAllergensHtml,
 } from '../data/products';
 import { SITE, getWhatsAppUrl, withBase } from '../data/site';
 ---
@@ -168,14 +170,36 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
                 </span>
               </button>
 
-              <div class="min-w-0">
+              <div class="min-w-0 flex-1">
                 <h3 class="font-display text-xl font-bold text-ink">{cookie.name}</h3>
                 <p class="mt-1.5 text-sm text-ink-soft leading-relaxed">
-                  <span class="font-semibold text-ink">Složení:</span> {cookie.ingredients}
+                  <span class="font-semibold text-ink">Složení:</span>{' '}
+                  <span set:html={highlightAllergensHtml(cookie.ingredients)} />
                 </p>
                 {cookie.note && (
                   <p class="mt-1 text-xs italic text-ink-muted">{cookie.note}</p>
                 )}
+                <div class="mt-2.5 flex items-center gap-1.5" aria-label="Alergeny">
+                  <span class="text-[11px] font-semibold uppercase tracking-wide text-ink-muted">
+                    Alergeny:
+                  </span>
+                  {cookie.allergens.map((code) => {
+                    const allergen = ALLERGENS[code];
+                    return (
+                      <span
+                        title={`${allergen.code} – ${allergen.label}`}
+                        class:list={[
+                          'inline-flex items-center justify-center w-5 h-5 rounded-full text-[11px] font-bold border',
+                          allergen.highlight
+                            ? 'bg-brand/10 text-brand border-brand/30'
+                            : 'bg-sand text-ink border-line',
+                        ]}
+                      >
+                        {allergen.code}
+                      </span>
+                    );
+                  })}
+                </div>
               </div>
             </article>
           ))
