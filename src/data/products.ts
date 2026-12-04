@@ -435,9 +435,14 @@ export const WHOLE_CAKES: WholeCake[] = [
     allergens: [8],
     photos: [
       {
-        src: '/images/dorty/cokoladovy-1.webp',
-        alt: 'Čokoládový raw dort',
+        src: '/images/dorty/cokoladovy-novy.webp',
+        alt: 'Čokoládový raw dort s mramorováním a lyofilizovanými malinami',
         caption: 'Čokoládový dort',
+      },
+      {
+        src: '/images/dorty/cokoladovy-1.webp',
+        alt: 'Čokoládový raw dort – další varianta zdobení',
+        caption: 'Další varianta zdobení',
       },
       {
         src: '/images/dorty/cokoladovy-2.webp',
@@ -455,9 +460,19 @@ export const WHOLE_CAKES: WholeCake[] = [
     allergens: [8],
     photos: [
       {
+        src: '/images/dorty/misa-novy-2.webp',
+        alt: 'Míša raw dort s bílou vrstvou, čokoládovou polevou a pralinkami',
+        caption: 'Míša dort',
+      },
+      {
+        src: '/images/dorty/misa-novy-1.webp',
+        alt: 'Míša raw dort – pohled shora na zdobení pralinkami a ovocem',
+        caption: 'Míša dort – pohled shora',
+      },
+      {
         src: '/images/dorty/misa-dort.webp',
-        alt: 'Míša raw dort',
-        caption: 'Celý Míša dort',
+        alt: 'Míša raw dort – další varianta zdobení',
+        caption: 'Další varianta zdobení',
       },
       {
         src: '/images/dorty/misa-klinek-1.webp',
