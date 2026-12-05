@@ -148,14 +148,14 @@ const heroCtaHref = SITE.christmasSeason ? '/vanocni-cukrovi' : '#nabidka';
     </div>
   </section>
 
-  <!-- 3. O NÁS (perex + čisté odstavce + 1 velká fotka) -->
+  <!-- 3. O NÁS (střídavý ediční layout: text + původní fotka vpravo, nová fotka vlevo + text) -->
   <section id="o-nas" class="scroll-mt-20 py-14 sm:py-16 bg-sand/55 border-t border-line">
-    <div class="max-w-5xl mx-auto px-4">
+    <div class="max-w-5xl mx-auto px-4 space-y-10 lg:space-y-14">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         <div class="lg:col-span-7 space-y-4">
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-ink">O nás</h2>
           {
-            ABOUT_PARAGRAPHS.map((paragraph, idx) => (
+            ABOUT_PARAGRAPHS.slice(0, 2).map((paragraph, idx) => (
               <p
                 class:list={[
                   'leading-relaxed',
@@ -176,11 +176,34 @@ const heroCtaHref = SITE.christmasSeason ? '/vanocni-cukrovi' : '#nabidka';
               src={withBase('/images/dorty/malinovy-24cm.webp')}
               alt="Malinový raw dort zdobený ovocem a pistáciemi"
               loading="lazy"
-              width="800"
-              height="800"
+              width="1200"
+              height="1200"
               class="w-full h-full object-cover"
             />
           </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="order-2 lg:order-1 lg:col-span-5 reveal">
+          <div class="rounded-[var(--radius-card)] overflow-hidden border border-line aspect-square bg-sand">
+            <img
+              src={withBase('/images/o-nas-vlevo.webp')}
+              alt="Detail zdobení mangového raw dortu pralinkami a lyofilizovaným ovocem"
+              loading="lazy"
+              width="1200"
+              height="1200"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="order-1 lg:order-2 lg:col-span-7 space-y-4">
+          {
+            ABOUT_PARAGRAPHS.slice(2).map((paragraph) => (
+              <p class="text-base text-ink-soft leading-relaxed">{paragraph}</p>
+            ))
+          }
         </div>
       </div>
     </div>
