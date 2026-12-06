@@ -10,6 +10,7 @@ import {
   CHRISTMAS_BOX_GALLERY,
   CHRISTMAS_BOX_PRICES,
   CHRISTMAS_COOKIES,
+  formatGrams,
   highlightAllergensHtml,
 } from '../data/products';
 import { SITE, getWhatsAppUrl, withBase } from '../data/site';
@@ -17,7 +18,7 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
 
 <Layout
   title="Vánoční cukroví | RAWTÍK – Raw cukroví bez lepku a laktózy | Praha 7"
-  description="Ručně vyráběné vánoční raw cukroví slazené datlemi a medem od včelaře. 5 druhů v krabičkách 300 g, 500 g a 1 000 g. Osobní odběr Praha 7."
+  description={`Ručně vyráběné vánoční raw cukroví slazené datlemi a medem od včelaře. 5 druhů v krabičkách ${formatGrams(300)}, ${formatGrams(500)} a ${formatGrams(1000)}. Osobní odběr Praha 7.`}
   currentPath="/vanocni-cukrovi"
   ogImage="/images/cukrovi/uvodni-cukrovi.webp"
   ogImageAlt="Vánoční krabička raw cukroví Rawtík – mix 5 druhů"

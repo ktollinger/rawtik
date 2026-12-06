@@ -1,3 +1,29 @@
+const NNBSP = '\u202f';
+
+function formatNumber(value: number): string {
+  return String(value).replace(/\B(?=(\d{3})+(?!\d))/g, NNBSP);
+}
+
+/** Jednotné formátování hmotnosti v gramech s úzkou nedělitelnou mezerou (včetně oddělovače tisíců). */
+export function formatGrams(grams: number): string {
+  return `${formatNumber(grams)}${NNBSP}g`;
+}
+
+/** Jednotné formátování cen v Kč s úzkou nedělitelnou mezerou (včetně oddělovače tisíců). */
+export function formatPrice(amount: number, prefix = ''): string {
+  return `${prefix}${formatNumber(amount)}${NNBSP}Kč`;
+}
+
+/** Jednotné formátování průměru v cm s úzkou nedělitelnou mezerou. */
+export function formatCm(cm: number): string {
+  return `${formatNumber(cm)}${NNBSP}cm`;
+}
+
+/** Jednotné formátování násobku (např. 2 × 500 g) s úzkou nedělitelnou mezerou. */
+export function formatMultiplier(count: number, unit: string): string {
+  return `${count}${NNBSP}×${NNBSP}${unit}`;
+}
+
 export interface ProductPhoto {
   src: string;
   alt: string;
@@ -85,8 +111,8 @@ export const OFFER_CATEGORIES: readonly OfferCategory[] = [
   {
     id: 'vanocni-cukrovi',
     title: 'Vánoční cukroví',
-    subtitle: '5 druhů raw cukroví • krabičky 300 g / 500 g / 1 000 g',
-    priceFrom: 'od 500 Kč',
+    subtitle: `5 druhů raw cukroví • krabičky ${formatGrams(300)} / ${formatGrams(500)} / ${formatGrams(1000)}`,
+    priceFrom: `od ${formatPrice(500)}`,
     path: '/vanocni-cukrovi',
     badge: 'Vánoce 2026',
     image: {
@@ -97,8 +123,8 @@ export const OFFER_CATEGORIES: readonly OfferCategory[] = [
   {
     id: 'cele-dorty',
     title: 'Celé dorty',
-    subtitle: '10 příchutí • velikosti 18 cm a 24 cm',
-    priceFrom: 'od 750 Kč',
+    subtitle: `10 příchutí • velikosti ${formatCm(18)} a ${formatCm(24)}`,
+    priceFrom: `od ${formatPrice(750)}`,
     path: '/cele-dorty',
     badge: 'Stálá nabídka',
     image: {
@@ -110,7 +136,7 @@ export const OFFER_CATEGORIES: readonly OfferCategory[] = [
     id: 'dezerty',
     title: 'Dezerty',
     subtitle: 'Jednotlivé klínky ke kávě • vždy 3 druhy v nabídce',
-    priceFrom: '100 Kč / ks',
+    priceFrom: `${formatPrice(100)} / ks`,
     path: '/dezerty',
     badge: 'Ke kávě',
     image: {
@@ -121,9 +147,14 @@ export const OFFER_CATEGORIES: readonly OfferCategory[] = [
 ];
 
 export const CHRISTMAS_BOX_PRICES = [
-  { weight: '300 g', price: '500 Kč', note: 'Mix 5 druhů', highlight: false },
-  { weight: '500 g', price: '800 Kč', note: 'Mix 5 druhů', highlight: true },
-  { weight: '1 000 g', price: '1 600 Kč', note: 'Mix 5 druhů • 2 × 500g krabička', highlight: false },
+  { weight: formatGrams(300), price: formatPrice(500), note: 'Mix 5 druhů', highlight: false },
+  { weight: formatGrams(500), price: formatPrice(800), note: 'Mix 5 druhů', highlight: true },
+  {
+    weight: formatGrams(1000),
+    price: formatPrice(1600),
+    note: `Mix 5 druhů • ${formatMultiplier(2, formatGrams(500))} krabička`,
+    highlight: false,
+  },
 ] as const;
 
 export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
@@ -188,48 +219,49 @@ export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
 export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
   {
     id: 'krabicka-300g',
-    title: 'Krabička 300 g',
-    price: '500 Kč',
+    title: `Krabička ${formatGrams(300)}`,
+    price: formatPrice(500),
     description: 'Kompaktní mix vánočního cukroví.',
-    whatsappMessage:
-      'Dobrý den, ráda bych si objednala krabičku 300 g vánočního cukroví (500 Kč).',
+    whatsappMessage: `Dobrý den, ráda bych si objednala krabičku ${formatGrams(300)} vánočního cukroví (${formatPrice(500)}).`,
     photo: {
       src: '/images/cukrovi/krabicka-300g.webp',
-      alt: 'Krabička 300 g vánočního raw cukroví Rawtík',
+      alt: `Krabička ${formatGrams(300)} vánočního raw cukroví Rawtík`,
     },
   },
   {
     id: 'krabicka-500g',
-    title: 'Krabička 500 g',
-    price: '800 Kč',
+    title: `Krabička ${formatGrams(500)}`,
+    price: formatPrice(800),
     description: 'Nejoblíbenější varianta.',
     highlight: true,
-    whatsappMessage:
-      'Dobrý den, ráda bych si objednala krabičku 500 g vánočního cukroví (800 Kč).',
+    whatsappMessage: `Dobrý den, ráda bych si objednala krabičku ${formatGrams(500)} vánočního cukroví (${formatPrice(800)}).`,
     photo: {
       src: '/images/cukrovi/krabicka-500g.webp',
-      alt: 'Krabička 500 g vánočního raw cukroví Rawtík',
+      alt: `Krabička ${formatGrams(500)} vánočního raw cukroví Rawtík`,
       objectPosition: '50% 65%',
     },
   },
   {
     id: 'krabicka-1000g',
-    title: 'Balení 1000 g',
-    price: '1 600 Kč',
-    description: 'Balíme do dvou 500g krabiček.',
-    whatsappMessage:
-      'Dobrý den, ráda bych si objednala balení 1 000 g vánočního cukroví (2× 500 g za 1 600 Kč).',
+    title: `Balení ${formatGrams(1000)}`,
+    price: formatPrice(1600),
+    description: `Balíme do dvou ${formatGrams(500)} krabiček.`,
+    whatsappMessage: `Dobrý den, ráda bych si objednala balení ${formatGrams(1000)} vánočního cukroví (${formatMultiplier(2, formatGrams(500))} za ${formatPrice(1600)}).`,
     photo: {
       src: '/images/cukrovi/krabicka-1000g.webp',
-      alt: 'Dvě otevřené 500g krabičky vánočního raw cukroví Rawtík (celkem 1 000 g)',
+      alt: `Dvě otevřené ${formatGrams(500)} krabičky vánočního raw cukroví Rawtík (celkem ${formatGrams(1000)})`,
     },
   },
 ];
 
 export const CAKE_PRICES = [
-  { label: 'Dort 18 cm', portions: '6–8 klínků', price: '750 Kč' },
-  { label: 'Dort 24 cm', portions: '12 klínků', price: '1 200 Kč' },
-  { label: 'Zdobení na přání', portions: 'pralinky a ovoce dle výběru, nápisy a čísla', price: '+100 Kč' },
+  { label: `Dort ${formatCm(18)}`, portions: '6–8 klínků', price: formatPrice(750) },
+  { label: `Dort ${formatCm(24)}`, portions: '12 klínků', price: formatPrice(1200) },
+  {
+    label: 'Zdobení na přání',
+    portions: 'pralinky a ovoce dle výběru, nápisy a čísla',
+    price: formatPrice(100, '+'),
+  },
 ] as const;
 
 export const WHOLE_CAKES: WholeCake[] = [
@@ -243,13 +275,13 @@ export const WHOLE_CAKES: WholeCake[] = [
     photos: [
       {
         src: '/images/dorty/malinovy-24cm.webp',
-        alt: 'Malinový raw dort 24 cm',
-        caption: 'Malinový dort (24 cm)',
+        alt: `Malinový raw dort ${formatCm(24)}`,
+        caption: `Malinový dort (${formatCm(24)})`,
       },
       {
         src: '/images/dorty/malinovy-18cm.webp',
-        alt: 'Malinový raw dort 18 cm',
-        caption: 'Malinový dort (18 cm)',
+        alt: `Malinový raw dort ${formatCm(18)}`,
+        caption: `Malinový dort (${formatCm(18)})`,
       },
       {
         src: '/images/dorty/malinovy-klinek.webp',
@@ -520,7 +552,7 @@ export const WHOLE_CAKES: WholeCake[] = [
   },
 ];
 
-export const DESSERT_SLICE_PRICE = '100 Kč';
+export const DESSERT_SLICE_PRICE = formatPrice(100);
 
 export const DESSERT_SLICES: DessertSlice[] = [
   {

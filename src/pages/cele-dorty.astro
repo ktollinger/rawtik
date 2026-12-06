@@ -5,12 +5,12 @@ import PageHero from '../components/PageHero.astro';
 import CakeCard from '../components/CakeCard.astro';
 import OrderCta from '../components/OrderCta.astro';
 import CakeDetailModal from '../components/CakeDetailModal.astro';
-import { CAKE_PRICES, WHOLE_CAKES } from '../data/products';
+import { CAKE_PRICES, WHOLE_CAKES, formatCm, formatPrice } from '../data/products';
 ---
 
 <Layout
   title="Celé dorty | RAWTÍK – Raw dorty bez lepku a laktózy | Praha 7"
-  description="10 druhů raw dortů ve velikostech 18 cm (750 Kč) a 24 cm (1 200 Kč). Ovocné i čokoládové a ořechové varianty z kvalitních surovin. Osobní odběr Praha 7."
+  description={`10 druhů raw dortů ve velikostech ${formatCm(18)} (${formatPrice(750)}) a ${formatCm(24)} (${formatPrice(1200)}). Ovocné i čokoládové a ořechové varianty z kvalitních surovin. Osobní odběr Praha 7.`}
   currentPath="/cele-dorty"
   ogImage="/images/dorty/uvodni-dort.webp"
   ogImageAlt="Celý raw dort Rawtík zdobený ovocem a ořechy"
