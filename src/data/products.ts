@@ -123,7 +123,7 @@ export const OFFER_CATEGORIES: readonly OfferCategory[] = [
 export const CHRISTMAS_BOX_PRICES = [
   { weight: '300 g', price: '500 Kč', note: 'Mix 5 druhů', highlight: false },
   { weight: '500 g', price: '800 Kč', note: 'Mix 5 druhů', highlight: true },
-  { weight: '1 000 g', price: '1 600 Kč', note: 'Mix 5 druhů • 2× 500g krabička', highlight: false },
+  { weight: '1 000 g', price: '1 600 Kč', note: 'Mix 5 druhů • 2 × 500g krabička', highlight: false },
 ] as const;
 
 export const CHRISTMAS_COOKIES: ChristmasCookie[] = [
@@ -190,7 +190,7 @@ export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
     id: 'krabicka-300g',
     title: 'Krabička 300 g',
     price: '500 Kč',
-    description: 'Kompaktní mix vánočního cukroví',
+    description: 'Kompaktní mix vánočního cukroví.',
     whatsappMessage:
       'Dobrý den, ráda bych si objednala krabičku 300 g vánočního cukroví (500 Kč).',
     photo: {
@@ -202,7 +202,7 @@ export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
     id: 'krabicka-500g',
     title: 'Krabička 500 g',
     price: '800 Kč',
-    description: 'Nejoblíbenější varianta',
+    description: 'Nejoblíbenější varianta.',
     highlight: true,
     whatsappMessage:
       'Dobrý den, ráda bych si objednala krabičku 500 g vánočního cukroví (800 Kč).',
