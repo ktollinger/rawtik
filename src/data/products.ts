@@ -245,7 +245,7 @@ export const CHRISTMAS_BOX_GALLERY: ChristmasBoxItem[] = [
     id: 'krabicka-1000g',
     title: `Balení ${formatGrams(1000)}`,
     price: formatPrice(1600),
-    description: `Balíme do dvou ${formatGrams(500)} krabiček.`,
+    description: `Štědrá nadílka (balíme do dvou ${formatGrams(500)} krabiček).`,
     whatsappMessage: `Dobrý den, ráda bych si objednala balení ${formatGrams(1000)} vánočního cukroví (${formatMultiplier(2, formatGrams(500))} za ${formatPrice(1600)}).`,
     photo: {
       src: '/images/cukrovi/krabicka-1000g.webp',
