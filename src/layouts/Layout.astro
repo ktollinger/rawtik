@@ -13,11 +13,14 @@ interface Props {
   ogImageAlt?: string;
 }
 
-const DEFAULT_DESCRIPTION =
-  'Ručně vyráběné raw dorty, dezerty a vánoční cukroví bez lepku a laktózy, slazené pouze datlemi a raw medem od včelaře. Osobní odběr Praha 7 – Holešovice.';
+const DEFAULT_DESCRIPTION = SITE.christmasSeason
+  ? 'Ručně vyráběné raw dorty, dezerty a vánoční cukroví bez lepku a laktózy, slazené pouze datlemi a raw medem od včelaře. Osobní odběr Praha 7 – Holešovice.'
+  : 'Ručně vyráběné raw dorty a dezerty bez lepku a laktózy, slazené pouze datlemi a raw medem od včelaře. Osobní odběr Praha 7 – Holešovice.';
 
 const {
-  title = 'RAWTÍK – Raw dorty a vánoční cukroví bez výčitek | Praha 7',
+  title = SITE.christmasSeason
+    ? 'RAWTÍK – Raw dorty a vánoční cukroví bez výčitek | Praha 7'
+    : 'RAWTÍK – Raw dorty a dezerty bez výčitek | Praha 7',
   description = DEFAULT_DESCRIPTION,
   currentPath = '/',
   ogImage = SITE.christmasSeason

@@ -2,9 +2,17 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+/** Přepínač vánoční sezóny (po Vánocích změnit výchozí hodnotu na false, nebo přepsat přes env CHRISTMAS_SEASON=false) */
+const CHRISTMAS_SEASON =
+  process.env.CHRISTMAS_SEASON !== undefined
+    ? process.env.CHRISTMAS_SEASON !== 'false'
+    : true;
+
 export const SITE = {
   brand: 'RAWTÍK',
-  tagline: 'Raw dorty & vánoční cukroví bez výčitek',
+  tagline: CHRISTMAS_SEASON
+    ? 'Raw dorty & vánoční cukroví bez výčitek'
+    : 'Raw dorty & dezerty bez výčitek',
   owner: 'Andrea Hrochová',
   ico: '87968657',
   location: 'Praha 7 – Holešovice',
@@ -17,8 +25,7 @@ export const SITE = {
   instagramHandle: '@rawtik_cz',
   instagramUrl: 'https://www.instagram.com/rawtik_cz/',
   orderNoticeDays: 2,
-  /** Přepínač vánoční sezóny (po Vánocích stačí změnit na false) */
-  christmasSeason: true,
+  christmasSeason: CHRISTMAS_SEASON,
   christmasPickupNotice: 'K vyzvednutí od 16.\u00a012. do 23.\u00a012.\u00a0🎄',
 } as const;
 
@@ -63,17 +70,24 @@ export function getWhatsAppUrl(prefillMessage: string): string {
   return `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(prefillMessage)}`;
 }
 
+const OFFER_NAV_CHILDREN = CHRISTMAS_SEASON
+  ? [
+      { label: '1. Vánoční cukroví', path: '/vanocni-cukrovi' },
+      { label: '2. Celé dorty', path: '/cele-dorty' },
+      { label: '3. Dezerty', path: '/dezerty' },
+    ]
+  : [
+      { label: '1. Celé dorty', path: '/cele-dorty' },
+      { label: '2. Dezerty', path: '/dezerty' },
+    ];
+
 export const NAV_ITEMS = [
   { label: 'Domů', path: '/' },
   { label: 'O nás', path: '/#o-nas' },
   {
     label: 'Nabídka a ceník',
     path: '/#nabidka',
-    children: [
-      { label: '1. Vánoční cukroví', path: '/vanocni-cukrovi' },
-      { label: '2. Celé dorty', path: '/cele-dorty' },
-      { label: '3. Dezerty', path: '/dezerty' },
-    ],
+    children: OFFER_NAV_CHILDREN,
   },
   { label: 'Jak objednat a převzetí', path: '/#jak-objednat' },
   { label: 'Kontakt', path: '/#kontakt' },

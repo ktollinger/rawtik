@@ -12,10 +12,16 @@ const heroImageAlt = SITE.christmasSeason
   ? 'Vánoční krabička raw cukroví Rawtík – mix 5 druhů'
   : 'Celý raw dort Rawtík zdobený ovocem a ořechy';
 const heroCtaHref = SITE.christmasSeason ? '/vanocni-cukrovi' : '#nabidka';
+const homeTitle = SITE.christmasSeason
+  ? 'RAWTÍK – Vánoční cukroví & raw dorty bez výčitek | Praha 7'
+  : 'RAWTÍK – Raw dorty & dezerty bez výčitek | Praha 7';
+const activeOfferCategories = SITE.christmasSeason
+  ? OFFER_CATEGORIES
+  : OFFER_CATEGORIES.filter((category) => category.id !== 'vanocni-cukrovi');
 ---
 
 <Layout
-  title="RAWTÍK – Vánoční cukroví & raw dorty bez výčitek | Praha 7"
+  title={homeTitle}
   currentPath="/"
 >
   <!-- 1. DOMŮ (Úvodní Hero s jemným tónovým přechodem krém → perník) -->
@@ -100,9 +106,16 @@ const heroCtaHref = SITE.christmasSeason ? '/vanocni-cukrovi' : '#nabidka';
         </h2>
       </div>
 
-      <div class="grid grid-cols-3 gap-2 sm:gap-4 md:gap-6">
+      <div
+        class:list={[
+          'grid gap-3 sm:gap-4 md:gap-6',
+          activeOfferCategories.length === 2
+            ? 'grid-cols-2 max-w-3xl mx-auto'
+            : 'grid-cols-3 gap-2 sm:gap-4 md:gap-6',
+        ]}
+      >
         {
-          OFFER_CATEGORIES.map((category) => (
+          activeOfferCategories.map((category) => (
             <a
               href={withBase(category.path)}
               class="reveal group rounded-xl md:rounded-[var(--radius-card)] overflow-hidden bg-surface border border-line hover:border-ginger hover:shadow-md transition-all flex flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"

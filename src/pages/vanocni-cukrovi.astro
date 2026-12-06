@@ -4,6 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import PageHero from '../components/PageHero.astro';
 import OrderCta from '../components/OrderCta.astro';
 import CookieDetailModal from '../components/CookieDetailModal.astro';
+import Button from '../components/ui/Button.astro';
 import {
   ALLERGENS,
   CHRISTMAS_BOX_GALLERY,
@@ -31,7 +32,9 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
         ]}
       />
 
-      <PageHero
+      {SITE.christmasSeason ? (
+        <>
+          <PageHero
         title="Vánoční cukroví"
         lead="Vánoční cukroví z kvalitních surovin, slazené datlemi a medem od včelaře. Přirozeně bez lepku a laktózy."
         imageSrc="/images/cukrovi/uvodni-cukrovi.webp"
@@ -126,9 +129,34 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
           ))
         }
       </div>
+        </>
+      ) : (
+        <div class="mt-4 rounded-[var(--radius-card)] bg-surface border border-line p-6 sm:p-10 text-center max-w-2xl mx-auto space-y-5">
+          <span class="inline-block text-xs font-semibold uppercase tracking-wider text-cinnamon bg-sand/70 px-3 py-1 rounded-full">
+            Sezónní nabídka
+          </span>
+          <h1 class="font-display text-3xl sm:text-4xl font-bold text-ink">
+            Vánoční cukroví je pro letošní rok uzavřeno
+          </h1>
+          <p class="text-base text-ink-soft leading-relaxed">
+            Děkujeme za všechny objednávky! Na vánoční raw cukroví se můžete těšit opět na podzim.
+            Po celý rok pro vás ale připravujeme celé raw dorty na oslavy i jednotlivé dezerty ke kávě.
+          </p>
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <Button href="/cele-dorty" variant="primary" size="lg" class="w-full sm:w-auto">
+              Prohlédnout celé dorty
+            </Button>
+            <Button href="/dezerty" variant="secondary" size="lg" class="w-full sm:w-auto">
+              Dezerty ke kávě
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   </section>
 
+  {SITE.christmasSeason && (
+    <>
   <!-- 5 letošních druhů -->
   <section class="SectionBand py-12 sm:py-14">
     <div class="max-w-5xl mx-auto px-4">
@@ -232,4 +260,6 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
   </section>
 
   <CookieDetailModal />
+    </>
+  )}
 </Layout>
