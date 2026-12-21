@@ -62,7 +62,7 @@ const activeOfferCategories = SITE.christmasSeason
 
           {
             SITE.christmasSeason && (
-              <div class="mt-6 rounded-xl bg-surface border border-line border-l-4 border-l-brand px-4 py-3.5 shadow-xs space-y-1.5">
+              <div class="mt-6 rounded-xl bg-surface border border-line border-l-4 border-l-brand px-4 py-3.5 sm:px-5 sm:py-4 shadow-xs space-y-2">
                 {SITE.christmasSoldOut && (
                   <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand/10 text-brand text-[11px] font-semibold uppercase tracking-wider">
                     Vyprodáno
@@ -71,6 +71,11 @@ const activeOfferCategories = SITE.christmasSeason
                 <p class="font-display text-base sm:text-lg font-bold text-ink leading-snug text-balance">
                   {SITE.christmasPickupNotice}
                 </p>
+                {SITE.christmasSoldOut && (
+                  <p class="text-sm text-ink-soft leading-relaxed text-balance">
+                    Děkujeme za Vaše objednávky a přejeme krásné&nbsp;Vánoce.
+                  </p>
+                )}
               </div>
             )
           }
