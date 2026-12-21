@@ -42,26 +42,42 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
         imageAlt="Vánoční krabička raw cukroví Rawtík – mix 5 druhů"
         viewTransitionName="cat-vanocni-cukrovi"
       >
-        <div class="rounded-xl bg-surface border border-line border-l-4 border-l-brand overflow-hidden shadow-xs">
-          <div class="px-4 py-3">
-            <p class="font-display text-base sm:text-lg font-bold text-ink">
-              {SITE.christmasPickupNotice}
-            </p>
-          </div>
-          <div class="px-4 py-2.5 border-t border-line/80 bg-sand/30 text-sm text-ink">
-            <p class="font-semibold text-cinnamon text-xs uppercase tracking-wider">Trvanlivost</p>
-            <ul class="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-ink-soft">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-ginger shrink-0" aria-hidden="true"></span>
-                <span>V lednici: <strong class="font-semibold text-ink">6 dní</strong></span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-ginger shrink-0" aria-hidden="true"></span>
-                <span>V mrazáku: <strong class="font-semibold text-ink">6 týdnů</strong></span>
-              </li>
-            </ul>
-          </div>
-        </div>
+        {
+          SITE.christmasSoldOut ? (
+            <div class="rounded-xl bg-surface border border-line border-l-4 border-l-brand px-4 py-3.5 sm:px-5 sm:py-4 shadow-xs space-y-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand/10 text-brand text-[11px] font-semibold uppercase tracking-wider">
+                Vyprodáno
+              </span>
+              <p class="font-display text-base sm:text-lg font-bold text-ink leading-snug text-balance">
+                {SITE.christmasPickupNotice}
+              </p>
+              <p class="text-sm text-ink-soft leading-relaxed text-balance">
+                Děkujeme za Vaše objednávky a přejeme krásné&nbsp;Vánoce.
+              </p>
+            </div>
+          ) : (
+            <div class="rounded-xl bg-surface border border-line border-l-4 border-l-brand overflow-hidden shadow-xs">
+              <div class="px-4 py-3">
+                <p class="font-display text-base sm:text-lg font-bold text-ink">
+                  {SITE.christmasPickupNotice}
+                </p>
+              </div>
+              <div class="px-4 py-2.5 border-t border-line/80 bg-sand/30 text-sm text-ink">
+                <p class="font-semibold text-cinnamon text-xs uppercase tracking-wider">Trvanlivost</p>
+                <ul class="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-ink-soft">
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ginger shrink-0" aria-hidden="true"></span>
+                    <span>V lednici: <strong class="font-semibold text-ink">6 dní</strong></span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ginger shrink-0" aria-hidden="true"></span>
+                    <span>V mrazáku: <strong class="font-semibold text-ink">6 týdnů</strong></span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          )
+        }
       </PageHero>
 
       <!-- Kompaktní řádek ceníku krabiček -->
@@ -114,16 +130,30 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
                 </div>
                 <div class="pt-3 border-t border-line flex items-center justify-between gap-2">
                   <span class="font-display text-lg font-bold text-brand whitespace-nowrap shrink-0">{box.price}</span>
-                  <a
-                    href={getWhatsAppUrl(box.whatsappMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand/10 text-brand hover:bg-brand hover:text-white text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
-                    aria-label={`Objednat ${box.title} přes WhatsApp`}
-                  >
-                    <span>Objednat</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
+                  {
+                    SITE.christmasSoldOut ? (
+                      <button
+                        type="button"
+                        disabled
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-sand text-ink-muted border border-line text-xs font-semibold opacity-60 cursor-not-allowed"
+                        aria-label={`Objednávky pro ${box.title} jsou vyprodané`}
+                      >
+                        <span>Objednat</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                    ) : (
+                      <a
+                        href={getWhatsAppUrl(box.whatsappMessage)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-brand/10 text-brand hover:bg-brand hover:text-white text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                        aria-label={`Objednat ${box.title} přes WhatsApp`}
+                      >
+                        <span>Objednat</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    )
+                  }
                 </div>
               </div>
             </article>
@@ -254,8 +284,13 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
       </div>
 
       <OrderCta
-        description="Objednávky přijímám telefonicky, přes WhatsApp nebo e-mailem. Společně domluvíme gramáž a termín převzetí na Praze 7."
+        description={
+          SITE.christmasSoldOut
+            ? SITE.christmasPickupNotice
+            : 'Objednávky přijímám telefonicky, přes WhatsApp nebo e-mailem. Společně domluvíme gramáž a termín převzetí na Praze 7.'
+        }
         buttonLabel="Objednat vánoční cukroví"
+        disabled={SITE.christmasSoldOut}
       />
     </div>
   </section>

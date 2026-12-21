@@ -62,8 +62,13 @@ const activeOfferCategories = SITE.christmasSeason
 
           {
             SITE.christmasSeason && (
-              <div class="mt-6 rounded-xl bg-surface border border-line border-l-4 border-l-brand px-4 py-3 shadow-xs">
-                <p class="font-display text-base sm:text-lg font-bold text-ink">
+              <div class="mt-6 rounded-xl bg-surface border border-line border-l-4 border-l-brand px-4 py-3.5 shadow-xs space-y-1.5">
+                {SITE.christmasSoldOut && (
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand/10 text-brand text-[11px] font-semibold uppercase tracking-wider">
+                    Vyprodáno
+                  </span>
+                )}
+                <p class="font-display text-base sm:text-lg font-bold text-ink leading-snug text-balance">
                   {SITE.christmasPickupNotice}
                 </p>
               </div>
