@@ -42,18 +42,26 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
         imageAlt="Vánoční krabička raw cukroví Rawtík – mix 5 druhů"
         viewTransitionName="cat-vanocni-cukrovi"
       >
-        <div class="rounded-xl bg-surface border border-line border-l-4 border-l-brand overflow-hidden shadow-xs">
-          <div class="px-4 py-3">
-            <p class="font-display text-base sm:text-lg font-bold text-ink">
-              {SITE.christmasPickupNotice}
-            </p>
-          </div>
-          {
-            SITE.christmasSoldOut ? (
-              <div class="px-4 py-2.5 border-t border-line/80 bg-sand/30 text-sm text-ink-soft">
-                <p>Děkujeme za Vaše objednávky a přejeme krásné Vánoce.</p>
+        {
+          SITE.christmasSoldOut ? (
+            <div class="rounded-xl bg-surface border border-line border-l-4 border-l-brand px-4 py-3.5 sm:px-5 sm:py-4 shadow-xs space-y-2">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-brand/10 text-brand text-[11px] font-semibold uppercase tracking-wider">
+                Vyprodáno
+              </span>
+              <p class="font-display text-base sm:text-lg font-bold text-ink leading-snug text-balance">
+                {SITE.christmasPickupNotice}
+              </p>
+              <p class="text-sm text-ink-soft leading-relaxed text-balance">
+                Děkujeme za Vaše objednávky a přejeme krásné&nbsp;Vánoce.
+              </p>
+            </div>
+          ) : (
+            <div class="rounded-xl bg-surface border border-line border-l-4 border-l-brand overflow-hidden shadow-xs">
+              <div class="px-4 py-3">
+                <p class="font-display text-base sm:text-lg font-bold text-ink">
+                  {SITE.christmasPickupNotice}
+                </p>
               </div>
-            ) : (
               <div class="px-4 py-2.5 border-t border-line/80 bg-sand/30 text-sm text-ink">
                 <p class="font-semibold text-cinnamon text-xs uppercase tracking-wider">Trvanlivost</p>
                 <ul class="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-ink-soft">
@@ -67,9 +75,9 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
                   </li>
                 </ul>
               </div>
-            )
-          }
-        </div>
+            </div>
+          )
+        }
       </PageHero>
 
       <!-- Kompaktní řádek ceníku krabiček -->

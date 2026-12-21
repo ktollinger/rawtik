@@ -66,6 +66,10 @@
   border-color: var(--card-border-color);
 }
 
+.bg-surface.border-l-brand {
+  border-left-color: var(--color-brand);
+}
+
 .SectionBand {
   background-color: var(--section-band-bg);
   border-top: 1px solid var(--section-band-border);

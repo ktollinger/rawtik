@@ -34,7 +34,7 @@ export const SITE = {
   christmasSeason: CHRISTMAS_SEASON,
   christmasSoldOut: CHRISTMAS_SOLD_OUT,
   christmasPickupNotice: CHRISTMAS_SOLD_OUT
-    ? 'Cukroví pro letošní vánoce je již kompletně vyprodané\u00a0🎄'
+    ? 'Cukroví pro letošní Vánoce je již kompletně vyprodané\u00a0🎄'
     : 'K vyzvednutí od 16.\u00a012. do 23.\u00a012.\u00a0🎄',
 } as const;
 
