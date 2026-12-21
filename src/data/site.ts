@@ -8,6 +8,12 @@ const CHRISTMAS_SEASON =
     ? process.env.CHRISTMAS_SEASON !== 'false'
     : true;
 
+/** Přepínač vyprodání vánočního cukroví (sekce zůstane viditelná, ale objednávky jsou deaktivované) */
+const CHRISTMAS_SOLD_OUT =
+  process.env.CHRISTMAS_SOLD_OUT !== undefined
+    ? process.env.CHRISTMAS_SOLD_OUT !== 'false'
+    : true;
+
 export const SITE = {
   brand: 'RAWTÍK',
   tagline: CHRISTMAS_SEASON
@@ -26,7 +32,10 @@ export const SITE = {
   instagramUrl: 'https://www.instagram.com/rawtik_cz/',
   orderNoticeDays: 2,
   christmasSeason: CHRISTMAS_SEASON,
-  christmasPickupNotice: 'K vyzvednutí od 16.\u00a012. do 23.\u00a012.\u00a0🎄',
+  christmasSoldOut: CHRISTMAS_SOLD_OUT,
+  christmasPickupNotice: CHRISTMAS_SOLD_OUT
+    ? 'Cukroví pro letošní vánoce je již kompletně vyprodané\u00a0🎄'
+    : 'K vyzvednutí od 16.\u00a012. do 23.\u00a012.\u00a0🎄',
 } as const;
 
 const assetHashCache = new Map<string, string>();
