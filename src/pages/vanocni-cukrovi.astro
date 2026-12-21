@@ -48,19 +48,27 @@ import { SITE, getWhatsAppUrl, withBase } from '../data/site';
               {SITE.christmasPickupNotice}
             </p>
           </div>
-          <div class="px-4 py-2.5 border-t border-line/80 bg-sand/30 text-sm text-ink">
-            <p class="font-semibold text-cinnamon text-xs uppercase tracking-wider">Trvanlivost</p>
-            <ul class="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-ink-soft">
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-ginger shrink-0" aria-hidden="true"></span>
-                <span>V lednici: <strong class="font-semibold text-ink">6 dní</strong></span>
-              </li>
-              <li class="flex items-center gap-2">
-                <span class="w-1.5 h-1.5 rounded-full bg-ginger shrink-0" aria-hidden="true"></span>
-                <span>V mrazáku: <strong class="font-semibold text-ink">6 týdnů</strong></span>
-              </li>
-            </ul>
-          </div>
+          {
+            SITE.christmasSoldOut ? (
+              <div class="px-4 py-2.5 border-t border-line/80 bg-sand/30 text-sm text-ink-soft">
+                <p>Děkujeme za Vaše objednávky a přejeme krásné Vánoce.</p>
+              </div>
+            ) : (
+              <div class="px-4 py-2.5 border-t border-line/80 bg-sand/30 text-sm text-ink">
+                <p class="font-semibold text-cinnamon text-xs uppercase tracking-wider">Trvanlivost</p>
+                <ul class="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-ink-soft">
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ginger shrink-0" aria-hidden="true"></span>
+                    <span>V lednici: <strong class="font-semibold text-ink">6 dní</strong></span>
+                  </li>
+                  <li class="flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ginger shrink-0" aria-hidden="true"></span>
+                    <span>V mrazáku: <strong class="font-semibold text-ink">6 týdnů</strong></span>
+                  </li>
+                </ul>
+              </div>
+            )
+          }
         </div>
       </PageHero>
 
